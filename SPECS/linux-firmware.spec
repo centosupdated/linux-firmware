@@ -1,8 +1,8 @@
-%global checkout 7534e19
-%global firmware_release 49
+%global checkout c990aae
+%global firmware_release 56
 
 Name:		linux-firmware
-Version:	20160830
+Version:	20170606
 Release:	%{firmware_release}.git%{checkout}%{?dist}
 Summary:	Firmware files used by the Linux kernel
 
@@ -32,6 +32,11 @@ Obsoletes:	libertas-sd8787-firmware
 Obsoletes: 	libertas-usb8388-olpc-firmware
 
 %define fwdir /usr/lib/firmware
+%define _binaries_in_noarch_packages_terminate_build   0
+
+# RHBZ 1464629 (reverts rhbz 1452253)
+Source1: hfi1-fw-git44d8e8d.tar.gz
+Patch0: 0001-Revert-Update-Intel-OPA-hfi1-firmware.patch
 
 %description
 Kernel-firmware includes firmware files required for some devices to
@@ -226,8 +231,10 @@ for Linux.  Usage of the firmware is subject to the terms and conditions
 contained inside the provided LICENSE file. Please read it carefully.
 
 %prep
-# Setup Source0
-%setup -q -c -n linux-firmware-%{checkout}
+# Setup Source0 and additional Source1
+%setup -q -a 1 -c -n linux-firmware-%{checkout}
+#  RHBZ 1464629 (reverts rhbz 1452253)
+%patch0 -p1 -b .bz1464629
 
 %build
 # Remove firmware shipped in separate packages already
@@ -253,6 +260,9 @@ rm -f i6050-fw-usb-1.5.sbcf
 
 # Remove images for vxge, we do not provide that driver in RHEL7 kernel
 rm -rf vxge
+
+# Remove the check_whence.py file
+rm -f check_whence.py
 
 %install
 rm -rf $RPM_BUILD_ROOT
@@ -369,10 +379,39 @@ rm -rf $RPM_BUILD_ROOT
 %files -f linux-firmware.files
 %defattr(-,root,root,-)
 %dir %{fwdir}
-%dir %{fwdir}/updates
+#%dir %{fwdir}/updates
 %doc WHENCE LICENCE.* LICENSE.*
 
 %changelog
+* Mon Jun 26 2017 Rafael Aquini <aquini@redhat.com> - 20170606-56.gitc990aae
+- opa: Revert switch firmware back to 0.47 (rhbz 1464629)
+
+* Tue Jun 06 2017 Rafael Aquini <aquini@redhat.com> - 20170606-55.gitc990aae
+- chelsio: Pull in the latest firmware 1.16.45.0 (rhbz 1457631)
+
+* Tue May 30 2017 Rafael Aquini <aquini@redhat.com> - 20170530-54.gitdf40d15
+- Update to latest upstream linux-firmware image for assorted updates
+- opa: HFI firmware problems with new OPA switch firmware (rhbz 1452253)
+
+* Tue May 23 2017 Rafael Aquini <aquini@redhat.com> - 20170328-53.git44d8e8d
+- chelsio: Pull in the latest firmware 1.16.43.0 (rhbz 1451387)
+
+* Tue Mar 28 2017 Rafael Aquini <aquini@redhat.com> - 20170328-52.git44d8e8d
+- Update to latest upstream linux-firmware image for assorted updates
+- nfp: add firmware for Netronome Ethernet Driver (rhbz 1432592)
+
+* Tue Mar 07 2017 Rafael Aquini <aquini@redhat.com> - 20170307-51.git87714d8
+- Update to latest upstream linux-firmware image for assorted updates
+- chelsio: Update to the latest firmware released version (rhbz 1385911)
+- drm: Update for radeon and amdgpu latest firmware released version (rhbz 1425197)
+
+* Fri Feb 17 2017 Rafael Aquini <aquini@redhat.com> - 20170217-50.git6d3bc88
+- Update to latest upstream linux-firmware image for assorted updates
+- chelsio: Update to the latest firmware released version (rhbz 1395322)
+- iwlwifi: Update to the latest firmware released version (rhbz 1385749)
+- ath10k: Update to the latest firmware released version (rhbz 1385743)
+- hfi1: Update to the latest firmware released version (rhbz 1382805)
+
 * Tue Aug 30 2016 Rafael Aquini <aquini@redhat.com> - 20160830-49.git7534e19
 - Update to latest upstream linux-firmware image for assorted updates
 - Update QCA6174/hw3.0/board-2.bin file to support ath10k devices (rhbz 1368159)
