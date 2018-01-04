@@ -1,5 +1,5 @@
 %global checkout c990aae
-%global firmware_release 56
+%global firmware_release 57
 
 Name:		linux-firmware
 Version:	20170606
@@ -37,6 +37,9 @@ Obsoletes: 	libertas-usb8388-olpc-firmware
 # RHBZ 1464629 (reverts rhbz 1452253)
 Source1: hfi1-fw-git44d8e8d.tar.gz
 Patch0: 0001-Revert-Update-Intel-OPA-hfi1-firmware.patch
+
+# AMD fam17h u-code
+Source2: microcode_amd_fam17h.bin
 
 %description
 Kernel-firmware includes firmware files required for some devices to
@@ -264,6 +267,10 @@ rm -rf vxge
 # Remove the check_whence.py file
 rm -f check_whence.py
 
+# Introduce AMD fam17h u-code blob
+install %{SOURCE2} amd-ucode/
+
+
 %install
 rm -rf $RPM_BUILD_ROOT
 mkdir -p $RPM_BUILD_ROOT%{fwdir}
@@ -383,6 +390,9 @@ rm -rf $RPM_BUILD_ROOT
 %doc WHENCE LICENCE.* LICENSE.*
 
 %changelog
+* Wed Dec 27 2017 Rafael Aquini <aquini@redhat.com> - 20170606-57.gitc990aae
+- Add amd-ucode for fam17h
+
 * Mon Jun 26 2017 Rafael Aquini <aquini@redhat.com> - 20170606-56.gitc990aae
 - opa: Revert switch firmware back to 0.47 (rhbz 1464629)
 
