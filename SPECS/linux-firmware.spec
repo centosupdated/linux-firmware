@@ -1,5 +1,5 @@
 %global checkout c990aae
-%global firmware_release 57
+%global firmware_release 58
 
 Name:		linux-firmware
 Version:	20170606
@@ -38,8 +38,8 @@ Obsoletes: 	libertas-usb8388-olpc-firmware
 Source1: hfi1-fw-git44d8e8d.tar.gz
 Patch0: 0001-Revert-Update-Intel-OPA-hfi1-firmware.patch
 
-# AMD fam17h u-code
-Source2: microcode_amd_fam17h.bin
+# REDHAT-DISCLAIMER on u-code updates (rhbz 1533989)
+Source2: REDHAT-DISCLAIMER
 
 %description
 Kernel-firmware includes firmware files required for some devices to
@@ -267,9 +267,8 @@ rm -rf vxge
 # Remove the check_whence.py file
 rm -f check_whence.py
 
-# Introduce AMD fam17h u-code blob
-install %{SOURCE2} amd-ucode/
-
+# REDHAT-DISCLAIMER on u-code updates (rhbz 1533989)
+install %{SOURCE2} ./
 
 %install
 rm -rf $RPM_BUILD_ROOT
@@ -292,6 +291,18 @@ sed -e 's/^/%%dir /' linux-firmware.dirs >> linux-firmware.files
 
 %clean
 rm -rf $RPM_BUILD_ROOT
+
+%post
+# REDHAT-DISCLAIMER on u-code updates
+# send the message to syslog, so it gets recorded on /var/log
+if [ -e /usr/bin/logger ]; then
+	/usr/bin/logger -p syslog.notice -t DISCLAIMER -f %{fwdir}/REDHAT-DISCLAIMER
+fi
+# also paste it over dmesg (some customers drop dmesg messages while
+# others keep them into /var/log for the later case, we'll have the
+# disclaimer recorded twice into system logs.
+cat %{fwdir}/REDHAT-DISCLAIMER > /dev/kmsg
+
 
 %files -n iwl100-firmware
 %defattr(-,root,root,-)
@@ -390,6 +401,10 @@ rm -rf $RPM_BUILD_ROOT
 %doc WHENCE LICENCE.* LICENSE.*
 
 %changelog
+* Sat Jan 13 2018 Rafael Aquini <aquini@redhat.com> - 20170606-58.gitc990aae
+- Revert amd-ucode for fam17h
+- Add disclaimer message on current u-code updates
+
 * Wed Dec 27 2017 Rafael Aquini <aquini@redhat.com> - 20170606-57.gitc990aae
 - Add amd-ucode for fam17h
 
