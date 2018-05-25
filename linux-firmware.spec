@@ -1,11 +1,11 @@
-%global checkout 8fc2d4e5
-%global firmware_release 84
+%global checkout 7518922b
+%global firmware_release 85
 
 %global _firmwarepath	/usr/lib/firmware
 %define _binaries_in_noarch_packages_terminate_build 0
 
 Name:		linux-firmware
-Version:	20180507
+Version:	20180525
 Release:	%{firmware_release}.git%{checkout}%{?dist}
 Summary:	Firmware files used by the Linux kernel
 License:	GPL+ and GPLv2+ and MIT and Redistributable, no modification permitted
@@ -14,7 +14,6 @@ BuildArch:	noarch
 
 # git archive --format=tar --prefix=linux-firmware-%{checkout}/ %{checkout}  | xz > linux-firmware-%{version}.tar.xz
 Source0:	%{name}-%{version}.tar.xz
-Source1:	microcode_amd_fam17h.bin
 
 Provides:	kernel-firmware = %{version} xorg-x11-drv-ati-firmware = 7.0
 Obsoletes:	kernel-firmware < %{version} xorg-x11-drv-ati-firmware < 6.13.0-0.22
@@ -278,8 +277,6 @@ rm -f ctefx.bin ctspeq.bin
 # Remove the check_whence.py file
 rm -f check_whence.py
 
-install %{SOURCE1} amd-ucode/
-
 %install
 mkdir -p $RPM_BUILD_ROOT/%{_firmwarepath}
 mkdir -p $RPM_BUILD_ROOT/%{_firmwarepath}/updates
@@ -398,6 +395,9 @@ sed -e 's/^/%%dir /' linux-firmware.dirs >> linux-firmware.files
 %license WHENCE LICENCE.* LICENSE.*
 
 %changelog
+* Fri May 25 2018 Josh Boyer <jwboyer@fedoraproject.org> - 20180525-85.git7518922b
+- Latest upstream snapshot
+
 * Mon May 07 2018 Josh Boyer <jwboyer@fedoraproject.org> - 20180507-84.git8fc2d4e5
 - Latest upstream snapshot
 
