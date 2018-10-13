@@ -1,22 +1,22 @@
-From 6caa49e4b7a47a8dbe3ceccaaa8ee156c7772cfa Mon Sep 17 00:00:00 2001
+From 82cdbd74cade63930104feb8f30c828305cbf052 Mon Sep 17 00:00:00 2001
 From: Peter Robinson <pbrobinson@gmail.com>
-Date: Mon, 1 Oct 2018 08:53:39 +0100
+Date: Sat, 13 Oct 2018 16:32:48 +0100
 Subject: [PATCH] brcm: add nvram for the Raspberry Pi 3B and 3B+
 
 Signed-off-by: Peter Robinson <pbrobinson@gmail.com>
 ---
- ...cmfmac43430-sdio.raspberrypi,3-model-b.txt | 40 ++++++++++
- ...c43455-sdio.raspberrypi,3-model-b-plus.txt | 76 +++++++++++++++++++
- 2 files changed, 116 insertions(+)
+ ...cmfmac43430-sdio.raspberrypi,3-model-b.txt | 39 ++++++++++
+ ...c43455-sdio.raspberrypi,3-model-b-plus.txt | 78 +++++++++++++++++++
+ 2 files changed, 117 insertions(+)
  create mode 100644 brcm/brcmfmac43430-sdio.raspberrypi,3-model-b.txt
  create mode 100644 brcm/brcmfmac43455-sdio.raspberrypi,3-model-b-plus.txt
 
 diff --git a/brcm/brcmfmac43430-sdio.raspberrypi,3-model-b.txt b/brcm/brcmfmac43430-sdio.raspberrypi,3-model-b.txt
 new file mode 100644
-index 0000000..3138c27
+index 0000000..99ba068
 --- /dev/null
 +++ b/brcm/brcmfmac43430-sdio.raspberrypi,3-model-b.txt
-@@ -0,0 +1,40 @@
+@@ -0,0 +1,39 @@
 +aa2g=1
 +ag0=255
 +AvVmid_c0=0x0,0xc8
@@ -27,7 +27,7 @@ index 0000000..3138c27
 +boardtype=0x0726
 +cckbw202gpo=0
 +cckpwroffset0=5
-+ccode=ALL
++ccode=X2
 +deadman_to=0xffffffff
 +devid=0x43e2
 +extpagain2g=0
@@ -55,14 +55,13 @@ index 0000000..3138c27
 +txpwrbckof=6
 +vendid=0x14e4
 +wl0id=0x431b
-+#xtalfreq=19200
 +xtalfreq=37400
 diff --git a/brcm/brcmfmac43455-sdio.raspberrypi,3-model-b-plus.txt b/brcm/brcmfmac43455-sdio.raspberrypi,3-model-b-plus.txt
 new file mode 100644
-index 0000000..8141baa
+index 0000000..5faf34a
 --- /dev/null
 +++ b/brcm/brcmfmac43455-sdio.raspberrypi,3-model-b-plus.txt
-@@ -0,0 +1,76 @@
+@@ -0,0 +1,78 @@
 +aa2g=1
 +aa5g=1
 +AvVmid_c0=1,165,2,100,2,100,2,100,2,100
@@ -75,6 +74,7 @@ index 0000000..8141baa
 +cbfilttype=1
 +cckPwrIdxCorr=3
 +cckTssiDelay=150
++ccode=X2
 +deadman_to=481500000
 +devid=0x43ab
 +dot11agofdmhrbw202gpo=0x4442
@@ -87,13 +87,14 @@ index 0000000..8141baa
 +extpagain5g=2
 +fdsslevel_ch11=6
 +femctrl=0
++il0macaddr=00:90:4c:c5:12:38
 +itrsw=1
 +ldo1=4
 +ltecxfnsel=0x22
 +ltecxgcigpio=0x32
 +ltecxmux=0
 +ltecxpadnum=0x0504
-+macaddr=b8:27:eb:74:f2:6c
++macaddr=00:90:4c:c5:12:38
 +manfid=0x2d0
 +maxp2ga0=80
 +maxp5ga0=82,82,82,82
@@ -140,5 +141,5 @@ index 0000000..8141baa
 +vendid=0x14e4
 +xtalfreq=37400
 -- 
-2.19.0
+2.19.1
 
