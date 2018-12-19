@@ -1,11 +1,11 @@
-%global checkout c6b6265d
-%global firmware_release 88
+%global checkout 0f22c852
+%global firmware_release 89
 
 %global _firmwarepath	/usr/lib/firmware
 %define _binaries_in_noarch_packages_terminate_build 0
 
 Name:		linux-firmware
-Version:	20181008
+Version:	20181219
 Release:	%{firmware_release}.git%{checkout}%{?dist}
 Summary:	Firmware files used by the Linux kernel
 License:	GPL+ and GPLv2+ and MIT and Redistributable, no modification permitted
@@ -383,6 +383,9 @@ sed -e 's/^/%%dir /' linux-firmware.dirs >> linux-firmware.files
 %license WHENCE LICENCE.* LICENSE.*
 
 %changelog
+* Wed Dec 19 2018 Justin M. Forbes <jforbes@fedoraproject.org> - 20191219-89.git0f22c852
+- Latest upstream snapshot
+
 * Fri Oct 12 2018 Peter Robinson <pbrobinson@fedoraproject.org> 20181008-88.gitc6b6265d
 - update BT firmwares for QCA ROME, TI CC2560(A), mt7668u
 - Update WiFi firmware for Marvell SD8997, iwlwifi 7000, 8000 and 9000 series, Realtek rtw88
