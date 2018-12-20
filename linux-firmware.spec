@@ -1,5 +1,5 @@
 %global checkout 0f22c852
-%global firmware_release 89
+%global firmware_release 90
 
 %global _firmwarepath	/usr/lib/firmware
 %define _binaries_in_noarch_packages_terminate_build 0
