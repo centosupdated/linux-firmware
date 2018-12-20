@@ -265,6 +265,9 @@ rm -f ctefx.bin ctspeq.bin
 # Remove the check_whence.py file
 rm -f check_whence.py
 
+# Temp fix while I workout why the rpm globbing breaks for a space
+rm -f brcm/brcmfmac43430a0-sdio.ONDA-V80*
+
 %install
 mkdir -p %{buildroot}/%{_firmwarepath}
 mkdir -p %{buildroot}/%{_firmwarepath}/updates
