@@ -1,11 +1,11 @@
-%global checkout 0f22c852
-%global firmware_release 90
+%global checkout a8b75cac
+%global firmware_release 91
 
 %global _firmwarepath	/usr/lib/firmware
 %define _binaries_in_noarch_packages_terminate_build 0
 
 Name:		linux-firmware
-Version:	20181219
+Version:	20190118
 Release:	%{firmware_release}.git%{checkout}%{?dist}
 Summary:	Firmware files used by the Linux kernel
 License:	GPL+ and GPLv2+ and MIT and Redistributable, no modification permitted
@@ -15,7 +15,8 @@ BuildArch:	noarch
 # git archive --format=tar --prefix=linux-firmware-%{checkout}/ %{checkout}  | xz > linux-firmware-%{version}.tar.xz
 Source0:	%{name}-%{version}.tar.xz
 
-Patch1:		0001-brcm-add-nvram-for-the-Raspberry-Pi-3B-and-3B.patch
+Patch1:		0001-brcm-Raspberry-Pi-3A-WiFi-NVRAM-support.patch
+Patch2:		0002-brcm-Raspberry-Pi-Update-ccode-to-X2.patch
 
 Provides:	kernel-firmware = %{version} xorg-x11-drv-ati-firmware = 7.0
 Obsoletes:	kernel-firmware < %{version} xorg-x11-drv-ati-firmware < 6.13.0-0.22
@@ -384,7 +385,12 @@ sed -e 's/^/%%dir /' linux-firmware.dirs >> linux-firmware.files
 %license WHENCE LICENCE.* LICENSE.*
 
 %changelog
-* Wed Dec 19 2018 Justin M. Forbes <jforbes@fedoraproject.org> - 20191219-89.git0f22c852
+* Tue Jan 22 2019 Peter Robinson <pbrobinson@fedoraproject.org> 20190118-91.gita8b75cac
+- Latest Intel 9000 series WiFi/Bluetooth firmware
+- Marvell WiFi (USB8801), cxgb4, amdgpu updates
+- Raspberrp Pi 3-series NMRAM updates
+
+* Wed Dec 19 2018 Justin M. Forbes <jforbes@fedoraproject.org> - 20181219-89.git0f22c852
 - Latest upstream snapshot
 
 * Fri Oct 12 2018 Peter Robinson <pbrobinson@fedoraproject.org> 20181008-88.gitc6b6265d
