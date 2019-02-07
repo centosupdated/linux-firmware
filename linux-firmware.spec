@@ -1,5 +1,5 @@
 %global checkout a8b75cac
-%global firmware_release 91
+%global firmware_release 92
 
 %global _firmwarepath	/usr/lib/firmware
 %define _binaries_in_noarch_packages_terminate_build 0
@@ -441,6 +441,10 @@ sed -e 's/^/%%dir /' linux-firmware.dirs >> linux-firmware.files
 %{_firmwarepath}/netronome/*
 
 %changelog
+* Thu Feb  7 2019 Peter Robinson <pbrobinson@fedoraproject.org> 20190118-92.gita8b75cac
+- Split out LiquidIO and Netronome firmware to their own package
+- Ship just one copy of WHENCE
+
 * Tue Jan 22 2019 Peter Robinson <pbrobinson@fedoraproject.org> 20190118-91.gita8b75cac
 - Latest Intel 9000 series WiFi/Bluetooth firmware
 - Marvell WiFi (USB8801), cxgb4, amdgpu updates
