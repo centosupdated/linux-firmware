@@ -1,11 +1,11 @@
-%global checkout a8b75cac
-%global firmware_release 92
+%global checkout 710963fe
+%global firmware_release 93
 
 %global _firmwarepath	/usr/lib/firmware
 %define _binaries_in_noarch_packages_terminate_build 0
 
 Name:		linux-firmware
-Version:	20190118
+Version:	20190213
 Release:	%{firmware_release}.git%{checkout}%{?dist}
 Summary:	Firmware files used by the Linux kernel
 License:	GPL+ and GPLv2+ and MIT and Redistributable, no modification permitted
@@ -441,6 +441,13 @@ sed -e 's/^/%%dir /' linux-firmware.dirs >> linux-firmware.files
 %{_firmwarepath}/netronome/*
 
 %changelog
+* Thu Feb 14 2019 Peter Robinson <pbrobinson@fedoraproject.org> 20190213-93.git710963fe
+- ath10k updates for QCA6174/QCA9888/QCA988X/QCA9984
+- Marvell updates for SD8977/SD8897-B0/PCIe-USB8997
+- amdgpu: add firmware for vega20 from 18.50
+- nvidia: add TU10x typec controller firmware
+- bnx2x: Add FW 7.13.11.0
+
 * Thu Feb  7 2019 Peter Robinson <pbrobinson@fedoraproject.org> 20190118-92.gita8b75cac
 - Split out LiquidIO and Netronome firmware to their own package
 - Ship just one copy of WHENCE
