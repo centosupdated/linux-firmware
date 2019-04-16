@@ -1,11 +1,11 @@
 # global checkout 710963fe
-%global firmware_release 94
+%global firmware_release 95
 
 %global _firmwarepath	/usr/lib/firmware
 %define _binaries_in_noarch_packages_terminate_build 0
 
 Name:		linux-firmware
-Version:	20190312
+Version:	20190416
 Release:	%{firmware_release}%{?dist}
 Summary:	Firmware files used by the Linux kernel
 License:	GPL+ and GPLv2+ and MIT and Redistributable, no modification permitted
@@ -444,6 +444,9 @@ sed -e 's/^/%%dir /' linux-firmware.dirs >> linux-firmware.files
 %{_firmwarepath}/netronome/*
 
 %changelog
+* Tue Apr 16 2019 Peter Robinson <pbrobinson@fedoraproject.org> 20190416-95
+- Update to upstream 20190416 release
+
 * Wed Mar 13 2019 Josh Boyer <jwboyer@fedoraproject.org> 20190312-94
 - Update to upstream 20190312 release
 - amgpug, rtl, AMD SEV, and other various updates
