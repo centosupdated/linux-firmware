@@ -408,6 +408,7 @@ sed -e 's/^/%%dir /' linux-firmware.dirs >> linux-firmware.files
 %{_firmwarepath}/iwlwifi-8265-*.ucode
 %{_firmwarepath}/iwlwifi-9000-*.ucode
 %{_firmwarepath}/iwlwifi-9260-*.ucode
+%{_firmwarepath}/iwlwifi-cc-a0-*.ucode
 
 %files -n libertas-usb8388-firmware
 %license LICENCE.Marvell
