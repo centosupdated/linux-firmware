@@ -1,11 +1,11 @@
 # global checkout 710963fe
-%global firmware_release 96
+%global firmware_release 97
 
 %global _firmwarepath	/usr/lib/firmware
 %define _binaries_in_noarch_packages_terminate_build 0
 
 Name:		linux-firmware
-Version:	20190514
+Version:	20190618
 Release:	%{firmware_release}%{?dist}
 Summary:	Firmware files used by the Linux kernel
 License:	GPL+ and GPLv2+ and MIT and Redistributable, no modification permitted
@@ -445,6 +445,12 @@ sed -e 's/^/%%dir /' linux-firmware.dirs >> linux-firmware.files
 %{_firmwarepath}/netronome/*
 
 %changelog
+* Wed Jun 19 2019 Peter Robinson <pbrobinson@fedoraproject.org> 20190618-97
+- Update to upstream 20190618 release
+- Updated mhdp8546 DP, nvidia, AMD firmware
+- New/updated wireless for Redpine 9113, Intel 9260/9560/22161 Bluetooth
+- i.MX SDMA and CNN55XX crypto firmware update
+
 * Tue May 14 2019 Peter Robinson <pbrobinson@fedoraproject.org> 20190514-96
 - Update to upstream 20190514 release
 
