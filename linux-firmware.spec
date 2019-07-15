@@ -1,5 +1,5 @@
 # global checkout 710963fe
-%global firmware_release 97
+%global firmware_release 98
 
 %global _firmwarepath	/usr/lib/firmware
 %define _binaries_in_noarch_packages_terminate_build 0
@@ -17,6 +17,7 @@ BuildArch:	noarch
 # git archive --format=tar --prefix=linux-firmware-%{checkout}/ %{checkout}  | xz > linux-firmware-%{version}.tar.xz
 #Source0:	%{name}-%{version}.tar.xz
 Source0:	https://www.kernel.org/pub/linux/kernel/firmware/%{name}-%{version}.tar.xz
+Source1:	navi-fw.tar.xz
 
 Patch1:		0001-brcm-Raspberry-Pi-3A-WiFi-NVRAM-support.patch
 Patch2:		0002-brcm-Raspberry-Pi-Update-ccode-to-X2.patch
@@ -290,6 +291,8 @@ Firmware for Netronome Smart NICs
 %prep
 %autosetup -p1
 
+tar -xvf %{SOURCE1}
+
 %build
 # Remove firmware shipped in separate packages already
 # Perhaps these should be built as subpackages of linux-firmware?
@@ -445,6 +448,9 @@ sed -e 's/^/%%dir /' linux-firmware.dirs >> linux-firmware.files
 %{_firmwarepath}/netronome/*
 
 %changelog
+* Mon Jul 15 2019 Dave Airlie <airlied@redhat.com> - 20190618-98
+- Add some navi firmware (not upstream yet, soon)
+
 * Wed Jun 19 2019 Peter Robinson <pbrobinson@fedoraproject.org> 20190618-97
 - Update to upstream 20190618 release
 - Updated mhdp8546 DP, nvidia, AMD firmware
