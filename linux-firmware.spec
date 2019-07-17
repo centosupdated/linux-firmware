@@ -1,11 +1,11 @@
 # global checkout 710963fe
-%global firmware_release 98
+%global firmware_release 99
 
 %global _firmwarepath	/usr/lib/firmware
 %define _binaries_in_noarch_packages_terminate_build 0
 
 Name:		linux-firmware
-Version:	20190618
+Version:	20190717
 Release:	%{firmware_release}%{?dist}
 Summary:	Firmware files used by the Linux kernel
 License:	GPL+ and GPLv2+ and MIT and Redistributable, no modification permitted
@@ -448,6 +448,12 @@ sed -e 's/^/%%dir /' linux-firmware.dirs >> linux-firmware.files
 %{_firmwarepath}/netronome/*
 
 %changelog
+* Wed Jul 17 2019 Peter Robinson <pbrobinson@fedoraproject.org> 20190717-99
+- Update to upstream 20190717 release
+- New/updated Intel iwlwifi/bluetooth firmware for various generations
+- New RS9116 chipset firmware for rsi
+- Updated Intel i915 / AMD gpu firmware
+
 * Mon Jul 15 2019 Dave Airlie <airlied@redhat.com> - 20190618-98
 - Add some navi firmware (not upstream yet, soon)
 
