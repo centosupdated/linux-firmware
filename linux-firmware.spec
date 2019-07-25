@@ -310,14 +310,14 @@ rm -f libertas/usb8388_v5.bin
 # Remove firmware for Creative CA0132 HD as it's in alsa-firmware
 rm -f ctefx.bin ctspeq.bin
 
-# Remove the check_whence.py file
-rm -f check_whence.py
+# Remove superfluous infra files
+rm -f check_whence.py Makefile README
 
 %install
 mkdir -p %{buildroot}/%{_firmwarepath}
 mkdir -p %{buildroot}/%{_firmwarepath}/updates
 cp -r * %{buildroot}/%{_firmwarepath}
-rm %{buildroot}/%{_firmwarepath}/{WHENCE,LICENCE.*,LICENSE.*}
+rm %{buildroot}/%{_firmwarepath}/{GPL*,WHENCE,LICENCE.*,LICENSE.*}
 
 # Create file list but exclude firmwares that we place in subpackages
 FILEDIR=`pwd`
@@ -337,6 +337,10 @@ sed -i -e 's!^!/usr/lib/firmware/!' linux-firmware.{files,dirs}
 sed -i -e 's/^/"/;s/$/"/' linux-firmware.files
 sed -e 's/^/%%dir /' linux-firmware.dirs >> linux-firmware.files
 
+
+%files -f linux-firmware.files
+%dir %{_firmwarepath}
+%license LICENCE.* LICENSE.* GPL*
 
 %files whence
 %license WHENCE
@@ -433,10 +437,6 @@ sed -e 's/^/%%dir /' linux-firmware.dirs >> linux-firmware.files
 %license LICENCE.Marvell
 %dir %{_firmwarepath}/mrvl
 %{_firmwarepath}/mrvl/sd8787*
-
-%files -f linux-firmware.files
-%dir %{_firmwarepath}
-%license LICENCE.* LICENSE.*
 
 %files -n liquidio-firmware
 %license LICENCE.cavium_liquidio
