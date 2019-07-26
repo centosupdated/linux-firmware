@@ -317,7 +317,7 @@ rm -f libertas/usb8388_v5.bin
 rm -f ctefx.bin ctspeq.bin
 
 # Remove superfluous infra files
-rm -f check_whence.py Makefile README
+rm -f check_whence.py configure Makefile README
 
 %install
 mkdir -p %{buildroot}/%{_firmwarepath}
