@@ -1,11 +1,10 @@
-# global checkout 710963fe
-%global firmware_release 101
+%global firmware_release 102
 
 %global _firmwarepath	/usr/lib/firmware
 %define _binaries_in_noarch_packages_terminate_build 0
 
 Name:		linux-firmware
-Version:	20190815
+Version:	20190923
 Release:	%{firmware_release}%{?dist}
 Summary:	Firmware files used by the Linux kernel
 License:	GPL+ and GPLv2+ and MIT and Redistributable, no modification permitted
@@ -466,6 +465,14 @@ sed -e 's/^/%%dir /' linux-firmware.dirs >> linux-firmware.files
 %{_firmwarepath}/netronome/*
 
 %changelog
+* Mon Sep 23 2019 Peter Robinson <pbrobinson@fedoraproject.org> 20190923-102
+- Update Intel WiFi and Bluetooth firmwares
+- Mellanox new mlxsw_spectrum firmware 13.2000.1886
+- Some new Broadcom NVRAM for new devices
+- Firmware rtl8125a-3 for Realtek's 2.5Gbps chip RTL8125
+- Updated nvidia tegra firmwares
+- Updated i915, QCom Adreno a630, amdgpu Navi10 firmware
+
 * Thu Aug 15 2019 Peter Robinson <pbrobinson@fedoraproject.org> 20190815-101
 - Updates for various ath10k and rtw88 Wireless firmwares
 - Update NXP Layerscape Management Complex firmware
