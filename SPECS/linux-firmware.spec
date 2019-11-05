@@ -1,11 +1,11 @@
-%global checkout d9fb2ee6
-%global firmware_release 92
+%global checkout 711d3297
+%global firmware_release 94
 
 %global _firmwarepath	/usr/lib/firmware
 %define _binaries_in_noarch_packages_terminate_build 0
 
 Name:		linux-firmware
-Version:	20190111
+Version:	20190516
 Release:	%{firmware_release}.git%{checkout}%{?dist}
 Summary:	Firmware files used by the Linux kernel
 License:	GPL+ and GPLv2+ and MIT and Redistributable, no modification permitted
@@ -289,6 +289,9 @@ rm -f ctefx.bin ctspeq.bin
 # Remove the check_whence.py file
 rm -f check_whence.py
 
+# Remove cxgb3 (T3 adapter) firmware (see bug 1503721)
+rm -rf cxgb3
+
 %install
 mkdir -p $RPM_BUILD_ROOT/%{_firmwarepath}
 mkdir -p $RPM_BUILD_ROOT/%{_firmwarepath}/updates
@@ -310,6 +313,7 @@ sed -i -e '/^iwlwifi/d' \
 	-i -e '/^netronome\/nic_AMDA/d' \
 	linux-firmware.files
 sed -i -e 's!^!/usr/lib/firmware/!' linux-firmware.{files,dirs}
+sed -i -e 's/^/"/;s/$/"/' linux-firmware.files
 sed -e 's/^/%%dir /' linux-firmware.dirs >> linux-firmware.files
 
 
@@ -383,6 +387,7 @@ sed -e 's/^/%%dir /' linux-firmware.dirs >> linux-firmware.files
 %{_firmwarepath}/iwlwifi-8265-*.ucode
 %{_firmwarepath}/iwlwifi-9000-*.ucode
 %{_firmwarepath}/iwlwifi-9260-*.ucode
+%{_firmwarepath}/iwlwifi-cc-a0-*.ucode
 
 %files -n libertas-usb8388-firmware
 %license WHENCE LICENCE.Marvell
@@ -410,6 +415,17 @@ sed -e 's/^/%%dir /' linux-firmware.dirs >> linux-firmware.files
 %config(noreplace) %{_firmwarepath}/netronome/nic_AMDA*
 
 %changelog
+* Thu May 16 2019 Herton R. Krzesinski <herton@redhat.com> - 20190516-94.git711d3297
+- Update to latest upstream linux-firmware image for assorted updates
+- Update iwlwifi firmware to support the Cyclone Peak Dual Band 2x2 802.11ax (rhbz 1622442)
+- Pull new version of Netronome firmware (rhbz 1663989)
+- Update firmware for Chelsio T4/T5/T6 adapters (rhbz 1664678)
+- Update Netronome firmware that include bug fixes (rhbz 1673890)
+- Include firmware support for Intel Bluetooth 22261 (rhbz 1678095)
+
+* Fri Mar 29 2019 Herton R. Krzesinski <herton@redhat.com> - 20190111-93.gitd9fb2ee6
+- Remove cxgb3 (T3 adapter) firmware (rhbz 1503721)
+
 * Fri Jan 11 2019 Herton R. Krzesinski <herton@redhat.com> - 20190111-92.gitd9fb2ee6
 - Update linux-firmware package for bugfixes for Netronome (rhbz 1657892)
 
