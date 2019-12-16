@@ -1,10 +1,10 @@
-%global firmware_release 103
+%global firmware_release 104
 
 %global _firmwarepath	/usr/lib/firmware
 %define _binaries_in_noarch_packages_terminate_build 0
 
 Name:		linux-firmware
-Version:	20191022
+Version:	20191215
 Release:	%{firmware_release}%{?dist}
 Summary:	Firmware files used by the Linux kernel
 License:	GPL+ and GPLv2+ and MIT and Redistributable, no modification permitted
@@ -465,6 +465,15 @@ sed -e 's/^/%%dir /' linux-firmware.dirs >> linux-firmware.files
 %{_firmwarepath}/netronome/*
 
 %changelog
+* Mon Dec 16 2019 Peter Robinson <pbrobinson@fedoraproject.org> 20191215-104
+- Update to upstream 20191215 release
+- qcom: Add SDM845 firmwares for modem, Audio DSP, Compute DSP
+- Realtek firmwares for RTL8153, RTL8822CU, RTL8168fp/RTL8117, rtw88
+- Storage firmwares for mlxsw, cxgb4, QL4xxxx, bnx2x
+- amdgpu: raven/navi14/navi10 , i915
+- NXP Management Complex: LS108x, LS208x, LX2160.
+- Raspberry Pi 4 WiFi NVRAM
+
 * Tue Oct 22 2019 Josh Boyer <jwboyer@fedoraproject.org> 20191022-103
 - Rework to use upstream install
 
