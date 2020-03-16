@@ -1,11 +1,11 @@
 %global debug_package %{nil}
-%global firmware_release 105
+%global firmware_release 106
 
 %global _firmwarepath	/usr/lib/firmware
 %define _binaries_in_noarch_packages_terminate_build 0
 
 Name:		linux-firmware
-Version:	20200122
+Version:	20200316
 Release:	%{firmware_release}%{?dist}
 Summary:	Firmware files used by the Linux kernel
 License:	GPL+ and GPLv2+ and MIT and Redistributable, no modification permitted
@@ -465,6 +465,16 @@ sed -e 's/^/%%dir /' linux-firmware.dirs >> linux-firmware.files
 %{_firmwarepath}/netronome/*
 
 %changelog
+* Mon Mar 16 2020 Peter Robinson <pbrobinson@fedoraproject.org> 20200316-106
+- Update to upstream 20200316 release
+- Bluetooth firmware updates: Intel, QCom, RTL8822C
+- Agilio SmartNIC flower firmware to rev AOTC-2.12.A.13
+- amdgpu: Update to raven2, renoir, navi10, vega10, vega12, vega20
+- Intel i915: HuC, DMC firmware updates
+- nvidia: add TU116/117 signed firmware
+- amlogic: video decoder firmware updates
+- rtl_nic: update firmware for RTL8153A
+
 * Wed Jan 22 2020 Peter Robinson <pbrobinson@fedoraproject.org> 20200122-105
 - Update to upstream 20200122 release
 - Intel bluetooth updates: AX200/AX201/9560
