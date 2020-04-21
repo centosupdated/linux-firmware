@@ -1,11 +1,11 @@
 %global debug_package %{nil}
-%global firmware_release 106
+%global firmware_release 107
 
 %global _firmwarepath	/usr/lib/firmware
 %define _binaries_in_noarch_packages_terminate_build 0
 
 Name:		linux-firmware
-Version:	20200316
+Version:	20200421
 Release:	%{firmware_release}%{?dist}
 Summary:	Firmware files used by the Linux kernel
 License:	GPL+ and GPLv2+ and MIT and Redistributable, no modification permitted
@@ -465,6 +465,13 @@ sed -e 's/^/%%dir /' linux-firmware.dirs >> linux-firmware.files
 %{_firmwarepath}/netronome/*
 
 %changelog
+* Tue Apr 21 2020 Peter Robinson <pbrobinson@fedoraproject.org> 20200421-107
+- Update to upstream 20200421 release
+- amdgpu: Update vega20/12/10, renoir, raven, raven2, picasso, navi10/14 for 20.10
+- Bluetooth updates for Intel AX201/AX200, RTL8822C, QCA6390
+- Add firmware for MT7663 Wifi/BT combo and mt8183 SCP devices
+- cxgb4: Update firmware to 1.24.14.0, T6 config update
+
 * Mon Mar 16 2020 Peter Robinson <pbrobinson@fedoraproject.org> 20200316-106
 - Update to upstream 20200316 release
 - Bluetooth firmware updates: Intel, QCom, RTL8822C
