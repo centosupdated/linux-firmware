@@ -1,11 +1,11 @@
-%global checkout e8a0f4c9
-%global firmware_release 97
+%global checkout b2cad6a2
+%global firmware_release 98
 
 %global _firmwarepath	/usr/lib/firmware
 %define _binaries_in_noarch_packages_terminate_build 0
 
 Name:		linux-firmware
-Version:	20191202
+Version:	20200512
 Release:	%{firmware_release}.git%{checkout}%{?dist}
 Summary:	Firmware files used by the Linux kernel
 License:	GPL+ and GPLv2+ and MIT and Redistributable, no modification permitted
@@ -419,6 +419,13 @@ sed -e 's/^/%%dir /' linux-firmware.dirs >> linux-firmware.files
 %config(noreplace) %{_firmwarepath}/netronome/nic_AMDA*
 
 %changelog
+* Tue May 12 2020 Frantisek Hrbata <fhrbata@redhat.com> - 20191202-98.gitb2cad6a2
+- Update to latest upstream linux-firmware image for assorted updates
+- Update qed zipped/unzipped firmware to latest upstream (rhbz 1791030)
+- Update bnx2x firmware to latest upstream (rhbz 1791031)
+- Firmware - nvidia: add TU102/TU104/TU106 / TU116/117 signed firmware (rhbz 1801025)
+- Update latest Signed FW for AMD NAVI 10 Graphic (rhbz 1809846)
+
 * Thu Dec 12 2019 Bruno Meneguele <bmeneg@redhat.com> - 20191202-97.gite8a0f4c9
 - firmware files marked as configuration files (rhbz 1782329)
 
