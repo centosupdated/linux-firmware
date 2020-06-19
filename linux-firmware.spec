@@ -1,11 +1,11 @@
 %global debug_package %{nil}
-%global firmware_release 108
+%global firmware_release 109
 
 %global _firmwarepath	/usr/lib/firmware
 %define _binaries_in_noarch_packages_terminate_build 0
 
 Name:		linux-firmware
-Version:	20200519
+Version:	20200619
 Release:	%{firmware_release}%{?dist}
 Summary:	Firmware files used by the Linux kernel
 License:	GPL+ and GPLv2+ and MIT and Redistributable, no modification permitted
@@ -465,6 +465,15 @@ sed -e 's/^/%%dir /' linux-firmware.dirs >> linux-firmware.files
 %{_firmwarepath}/netronome/*
 
 %changelog
+* Fri Jun 19 2020 Peter Robinson <pbrobinson@fedoraproject.org> 20200619-109
+- Update to upstream 20200619 release
+- Bluetooth updates: Intel 9260/9560/AX200/AX201
+- mlxsw_spectrum firmware xx.2007.1168
+- rtl_nic firmware for RTL8125B
+- rtw88: RTL8822C firmware v9.9
+- cxgb4 firmware 1.24.17.0
+- mrvl: firmware for Prestera ASIC devices
+
 * Tue May 19 2020 Peter Robinson <pbrobinson@fedoraproject.org> 20200519-108
 - Update to upstream 20200519 release
 - Bluetooth updates: Intel 9260/9560/AX200/AX201, new QCA9377
