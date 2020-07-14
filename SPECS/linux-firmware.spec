@@ -1,11 +1,11 @@
-%global checkout b2cad6a2
-%global firmware_release 98
+%global checkout 3890db36
+%global firmware_release 99
 
 %global _firmwarepath	/usr/lib/firmware
 %define _binaries_in_noarch_packages_terminate_build 0
 
 Name:		linux-firmware
-Version:	20200512
+Version:	20200619
 Release:	%{firmware_release}.git%{checkout}%{?dist}
 Summary:	Firmware files used by the Linux kernel
 License:	GPL+ and GPLv2+ and MIT and Redistributable, no modification permitted
@@ -419,7 +419,10 @@ sed -e 's/^/%%dir /' linux-firmware.dirs >> linux-firmware.files
 %config(noreplace) %{_firmwarepath}/netronome/nic_AMDA*
 
 %changelog
-* Tue May 12 2020 Frantisek Hrbata <fhrbata@redhat.com> - 20191202-98.gitb2cad6a2
+* Fri Jun 19 2020 Frantisek Hrbata <fhrbata@redhat.com> - 20200619-99.git3890db36
+- Update to latest upstream linux-firmware image for assorted updates (rhbz 1847992)
+
+* Tue May 12 2020 Frantisek Hrbata <fhrbata@redhat.com> - 20200512-98.gitb2cad6a2
 - Update to latest upstream linux-firmware image for assorted updates
 - Update qed zipped/unzipped firmware to latest upstream (rhbz 1791030)
 - Update bnx2x firmware to latest upstream (rhbz 1791031)
