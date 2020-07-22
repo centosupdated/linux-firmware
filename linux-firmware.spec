@@ -1,11 +1,11 @@
 %global debug_package %{nil}
-%global firmware_release 109
+%global firmware_release 110
 
 %global _firmwarepath	/usr/lib/firmware
 %define _binaries_in_noarch_packages_terminate_build 0
 
 Name:		linux-firmware
-Version:	20200619
+Version:	20200721
 Release:	%{firmware_release}%{?dist}
 Summary:	Firmware files used by the Linux kernel
 License:	GPL+ and GPLv2+ and MIT and Redistributable, no modification permitted
@@ -465,6 +465,13 @@ sed -e 's/^/%%dir /' linux-firmware.dirs >> linux-firmware.files
 %{_firmwarepath}/netronome/*
 
 %changelog
+* Tue Jul 21 2020 Peter Robinson <pbrobinson@fedoraproject.org> 20200721-110
+- Update to upstream 20200721 release
+- Bluetooth updates for Intel AX200/AX201/9560/9260, QCom QCA6390
+- rtl_nic updated RTL8125B
+- WiFi: WCN3991, MT7663, wilc1000 FW v15.4
+- amdgpu: add UVD firmware for SI asics
+
 * Fri Jun 19 2020 Peter Robinson <pbrobinson@fedoraproject.org> 20200619-109
 - Update to upstream 20200619 release
 - Bluetooth updates: Intel 9260/9560/AX200/AX201
