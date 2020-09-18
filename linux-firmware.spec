@@ -1,11 +1,11 @@
 %global debug_package %{nil}
-%global firmware_release 111
+%global firmware_release 112
 
 %global _firmwarepath	/usr/lib/firmware
 %define _binaries_in_noarch_packages_terminate_build 0
 
 Name:		linux-firmware
-Version:	20200817
+Version:	20200918
 Release:	%{firmware_release}%{?dist}
 Summary:	Firmware files used by the Linux kernel
 License:	GPL+ and GPLv2+ and MIT and Redistributable, no modification permitted
@@ -465,6 +465,16 @@ sed -e 's/^/%%dir /' linux-firmware.dirs >> linux-firmware.files
 %{_firmwarepath}/netronome/*
 
 %changelog
+* Fri Sep 18 2020 Peter Robinson <pbrobinson@fedoraproject.org> - 20200918-112
+- amdgpu firmware for 20.30: navi10/12
+- wl18xx: update firmware file 8.9.0.0.83
+- mt7615: update firmware to 20200814
+- qcom: Add updated a5xx and a6xx microcode
+- mediatek: update MT7915 firmware to 20200819
+- Intel Bluetooth updates 9260/9560/AX201/AX200
+- AMD SEV firmware update
+- Mellanox: Add new mlxsw_spectrum firmware xx.2008.1310
+
 * Mon Aug 17 2020 Peter Robinson <pbrobinson@fedoraproject.org> - 20200817-111
 - Update to upstream 20200817 release
 - Link Raspberry Pi 3A+ WiFi NVRAM to the 3B+ NVRAM
