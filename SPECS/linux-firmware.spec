@@ -1,8 +1,10 @@
-%global checkout e8a0f4c
-%global firmware_release 76
+%global checkout 78c0348
+%global firmware_release 79
+
+%define _binary_payload w9.xzdio
 
 Name:		linux-firmware
-Version:	20191203
+Version:	20200421
 Release:	%{firmware_release}.git%{checkout}%{?dist}
 Summary:	Firmware files used by the Linux kernel
 
@@ -387,6 +389,15 @@ rm -rf $RPM_BUILD_ROOT
 %doc WHENCE LICENCE.* LICENSE.*
 
 %changelog
+* Tue May 5 2020 Jan Stancek <jstancek@redhat.com> - 20200421-79.git78c0348
+- Update to latest upstream linux-firmware image for assorted updates (rhbz 1828390)
+
+* Tue Apr 7 2020 Jan Stancek <jstancek@redhat.com> - 20200323-78.git8eb0b28
+- Set higher compression (rhbz 1817410)
+
+* Mon Mar 23 2020 Jan Stancek <jstancek@redhat.com> - 20200323-77.git8eb0b28
+- Update to latest upstream linux-firmware image for assorted updates (rhbz 1813818)
+
 * Tue Dec 17 2019 Jan Stancek <jstancek@redhat.com> - 20191203-76.gite8a0f4c
 - Fix missing firmware symlinks (rhbz 1783196)
 
