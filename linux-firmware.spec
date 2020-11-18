@@ -1,5 +1,5 @@
 %global debug_package %{nil}
-%global firmware_release 113
+%global firmware_release 114
 
 %global _firmwarepath	/usr/lib/firmware
 %define _binaries_in_noarch_packages_terminate_build 0
@@ -13,6 +13,7 @@ URL:		http://www.kernel.org/
 BuildArch:	noarch
 
 Source0:	https://www.kernel.org/pub/linux/kernel/firmware/%{name}-%{version}.tar.xz
+Source1:	updated-amdgpu-fw.tar.gz
 
 Patch1:		0001-brcm-Raspberry-Pi-3A-WiFi-NVRAM-support.patch
 Patch2:		0002-brcm-Raspberry-Pi-Update-ccode-to-X2.patch
@@ -265,6 +266,7 @@ Firmware for Netronome Smart NICs
 %prep
 %autosetup -p1
 
+tar xvf %{SOURCE1}
 %build
 
 %install
@@ -434,6 +436,9 @@ sed -e 's/^/%%dir /' linux-firmware.dirs >> linux-firmware.files
 %{_firmwarepath}/netronome/*
 
 %changelog
+* Thu Nov 19 2020 Dave Airlie <airlied@redhat.com> - 20201022-114
+- Update AMDGPU fw for 6800
+
 * Fri Oct 23 2020 Peter Robinson <pbrobinson@fedoraproject.org> - 20201022-113
 - Update to upstream 20201023 release
 - All symlinks created using WHENCE links option
