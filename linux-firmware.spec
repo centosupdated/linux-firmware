@@ -1,11 +1,11 @@
 %global debug_package %{nil}
-%global firmware_release 114
+%global firmware_release 115
 
 %global _firmwarepath	/usr/lib/firmware
 %define _binaries_in_noarch_packages_terminate_build 0
 
 Name:		linux-firmware
-Version:	20201022
+Version:	20201118
 Release:	%{firmware_release}%{?dist}
 Summary:	Firmware files used by the Linux kernel
 License:	GPL+ and GPLv2+ and MIT and Redistributable, no modification permitted
@@ -265,8 +265,8 @@ Firmware for Netronome Smart NICs
 
 %prep
 %autosetup -p1
+tar xf %{SOURCE1}
 
-tar xvf %{SOURCE1}
 %build
 
 %install
@@ -436,11 +436,22 @@ sed -e 's/^/%%dir /' linux-firmware.dirs >> linux-firmware.files
 %{_firmwarepath}/netronome/*
 
 %changelog
+* Thu Nov 19 2020 Peter Robinson <pbrobinson@fedoraproject.org> - 20201128-115
+- Update to upstream 20201118 release
+- rtw88: RTL8822C: Update firmware to v9.9.4
+- amdgpu: update picasso/raven/raven2 VCN firmware
+- rtl_bt: Update RTL8822C BT(USB I/F) FW to 0x099A_281A
+- QCA: Update Bluetooth firmware for QCA6390
+- qcom : updated venus firmware files for v5.4
+- QCA : Fixed BT SSR due to command timeout / IO fatal error
+- ath11k: Updated firmware for QCA6390/IPQ8074/IPQ6018
+- ath10l: Updated firmware for QCA9984/QCA9888/QCA6174
+
 * Thu Nov 19 2020 Dave Airlie <airlied@redhat.com> - 20201022-114
 - Update AMDGPU fw for 6800
 
 * Fri Oct 23 2020 Peter Robinson <pbrobinson@fedoraproject.org> - 20201022-113
-- Update to upstream 20201023 release
+- Update to upstream 20201022 release
 - All symlinks created using WHENCE links option
 - Update Marvell Switchdev firmware with ABI changes
 - Mellanox: Add new mlxsw_spectrum firmware xx.2008.1312
