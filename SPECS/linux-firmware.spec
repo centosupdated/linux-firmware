@@ -1,11 +1,11 @@
-%global checkout 7455a360
-%global firmware_release 101
+%global checkout 05789708
+%global firmware_release 102
 
 %global _firmwarepath	/usr/lib/firmware
 %define _binaries_in_noarch_packages_terminate_build 0
 
 Name:		linux-firmware
-Version:	20201118
+Version:	20201218
 Release:	%{firmware_release}.git%{checkout}%{?dist}
 Summary:	Firmware files used by the Linux kernel
 License:	GPL+ and GPLv2+ and MIT and Redistributable, no modification permitted
@@ -420,6 +420,9 @@ sed -e 's/^/%%dir /' linux-firmware.dirs >> linux-firmware.files
 %config(noreplace) %{_firmwarepath}/netronome/nic_AMDA*
 
 %changelog
+* Wed Jan 27 2021 Jan Stancek <jstancek@redhat.com> - 20201218-102.git05789708
+- Update to latest upstream linux-firmware image for assorted updates (rhbz 1918613)
+
 * Fri Dec 04 2020 Jan Stancek <jstancek@redhat.com> - 20201118-101.git7455a360
 - Update to latest upstream linux-firmware image for assorted updates
 - Include to support Intel AX210 Typhoon Peak - Bluetooth firmware support (rhbz 1897069)
