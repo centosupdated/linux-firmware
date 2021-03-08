@@ -1,5 +1,5 @@
 %global debug_package %{nil}
-%global firmware_release 117
+%global firmware_release 118
 
 %global _firmwarepath	/usr/lib/firmware
 %define _binaries_in_noarch_packages_terminate_build 0
@@ -14,6 +14,7 @@ BuildArch:	noarch
 
 Source0:	https://www.kernel.org/pub/linux/kernel/firmware/%{name}-%{version}.tar.xz
 Patch1:		0001-Add-support-for-compressing-firmware-in-copy-firmwar.patch
+Patch2:		0001-brcm-Fix-Raspberry-Pi-4B-NVRAM-file.patch
 
 BuildRequires:	make
 Requires:	linux-firmware-whence
@@ -437,6 +438,9 @@ sed -e 's/^/%%dir /' linux-firmware.dirs >> linux-firmware.files
 %{_firmwarepath}/netronome/*
 
 %changelog
+* Mon Mar 08 2021 Peter Robinson <pbrobinson@fedoraproject.org> 20210208-118
+- Fix for Raspberry Pi 4 WiFi
+
 * Mon Feb  8 2021 Peter Robinson <pbrobinson@fedoraproject.org> 20210208-117
 - rtl_bt: Updates for RTL8822C, RTL8821C, added RTL8852A
 - Link Cypress brcmfmac firmwares to old brcm location
