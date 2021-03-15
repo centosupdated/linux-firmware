@@ -1,11 +1,11 @@
 %global debug_package %{nil}
-%global firmware_release 118
+%global firmware_release 119
 
 %global _firmwarepath	/usr/lib/firmware
 %define _binaries_in_noarch_packages_terminate_build 0
 
 Name:		linux-firmware
-Version:	20210208
+Version:	20210315
 Release:	%{firmware_release}%{?dist}
 Summary:	Firmware files used by the Linux kernel
 License:	GPL+ and GPLv2+ and MIT and Redistributable, no modification permitted
@@ -14,7 +14,6 @@ BuildArch:	noarch
 
 Source0:	https://www.kernel.org/pub/linux/kernel/firmware/%{name}-%{version}.tar.xz
 Patch1:		0001-Add-support-for-compressing-firmware-in-copy-firmwar.patch
-Patch2:		0001-brcm-Fix-Raspberry-Pi-4B-NVRAM-file.patch
 
 BuildRequires:	make
 Requires:	linux-firmware-whence
@@ -438,10 +437,22 @@ sed -e 's/^/%%dir /' linux-firmware.dirs >> linux-firmware.files
 %{_firmwarepath}/netronome/*
 
 %changelog
+* Mon Mar 15 2021 Peter Robinson <pbrobinson@fedoraproject.org> 20210315-119
+- Update to upstream 20210315 release
+- Update to Intel Bluetooth AX200/201 firmware
+- rtw88: 8822c: Update normal firmware to v9.9.6
+- rtw89: 8852a: add firmware v0.9.12.2
+- iwlwifi: updates for 9000-family/7265D/core59-66 (cc, Qu, QuZ, ty)
+- amdgpu: add initial firmware for green sardine
+- Silabs new WF200 firmware
+- Mellanox: Add new mlxsw_spectrum firmware xx.2008.2406
+- Added Mediatek bluetooth chip (MT7921)
+
 * Mon Mar 08 2021 Peter Robinson <pbrobinson@fedoraproject.org> 20210208-118
 - Fix for Raspberry Pi 4 WiFi
 
 * Mon Feb  8 2021 Peter Robinson <pbrobinson@fedoraproject.org> 20210208-117
+- Update to upstream 20210208 release
 - rtl_bt: Updates for RTL8822C, RTL8821C, added RTL8852A
 - Link Cypress brcmfmac firmwares to old brcm location
 - brcm NVRAM updates for Raspberry Pi, added 96boards Rock960
