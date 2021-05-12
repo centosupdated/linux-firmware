@@ -1,11 +1,11 @@
 %global debug_package %{nil}
-%global firmware_release 119
+%global firmware_release 120
 
 %global _firmwarepath	/usr/lib/firmware
 %define _binaries_in_noarch_packages_terminate_build 0
 
 Name:		linux-firmware
-Version:	20210315
+Version:	20210511
 Release:	%{firmware_release}%{?dist}
 Summary:	Firmware files used by the Linux kernel
 License:	GPL+ and GPLv2+ and MIT and Redistributable, no modification permitted
@@ -438,6 +438,43 @@ sed -e 's/^/%%dir /' linux-firmware.dirs >> linux-firmware.files
 %{_firmwarepath}/netronome/*
 
 %changelog
+* Wed May 12 2021 Peter Robinson <pbrobinson@fedoraproject.org> - 20210511-120
+- Update to upstream 20210511 release
+- nvidia: Update Tegra194 XUSB firmware to v60.09
+- nvidia: Update Tegra186 XUSB firmware to v55.18
+- nvidia: Update Tegra210 XUSB firmware to v50.26
+- nvidia: Add VIC firmware for Tegra194
+- update firmware for cadence mhdp8546
+- i915: Add ADL-P DMC Support
+- qcom: add gpu firmwares for sc7280
+- qcom: Add venus firmware files for VPU-2.0
+- qcom: update venus firmware files for v5.4
+- qcom: sm8250: update remoteproc firmware
+- qcom: update a650 firmware files
+- QCA: Update Bluetooth firmware for QCA6174
+- WHENCE: link to similar config file for rtl8821a support
+- rtw89: 8852a: update fw to v0.13.8.0
+- rtw88: 8822c: Update normal firmware to v9.9.9
+- rtl_bt: Update RTL8852A BT USB firmware to 0xD9A8_7893
+- rtl_bt: Add rtl8723bs_config-OBDA0623.bin symlink
+- rtl_bt: Update RTL8822C BT(UART I/F) FW to 0x59A_76A3
+- rtl_nic: add new firmware for RTL8153 and RTL8156 series
+- Intel: Update firmware for Intel Bluetooth AX210/201/200, 9560, 9260, 8265
+- Intel BT 7265: Fix Security Issues
+- mrvl: prestera: Add Marvell Prestera Switchdev firmware 3.0 version
+- amdgpu: update GPU firmwares from 21.10
+- amdgpu: add initial support for arcturus, navy flounder
+- amdgpu: add new polaris 12 MC firmware
+- amdgpu: update navi10/14 smc firmware
+- cxgb4: Update firmware to revision 1.25.4.0
+- Mellanox: Add new mlxsw_spectrum firmware xx.2008.2438
+- nfp: update Agilio SmartNIC flower firmware to rev AOTC-2.14.A.6
+- brcm: add missing symlink for Pi Zero W NVRAM file
+- brcm: Add a link to enable khadas VIM2's WiFi
+- brcm: Link CM4's WiFi firmware with DMI machine name.
+- brcm: Add nvram for the Chuwi Hi8 (CWI509) tablet
+- brcm: Add nvram for the Predia Basic tablet
+
 * Mon Mar 15 2021 Peter Robinson <pbrobinson@fedoraproject.org> 20210315-119
 - Update to upstream 20210315 release
 - Update to Intel Bluetooth AX200/201 firmware
