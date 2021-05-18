@@ -1,11 +1,11 @@
-%global checkout 3890db36
-%global firmware_release 101
+%global checkout 05789708
+%global firmware_release 102
 
 %global _firmwarepath	/usr/lib/firmware
 %define _binaries_in_noarch_packages_terminate_build 0
 
 Name:		linux-firmware
-Version:	20200619
+Version:	20201218
 Release:	%{firmware_release}.git%{checkout}%{?dist}
 Summary:	Firmware files used by the Linux kernel
 License:	GPL+ and GPLv2+ and MIT and Redistributable, no modification permitted
@@ -16,36 +16,6 @@ BuildArch:	noarch
 # echo "/liquidio/lio_23xx_vsw.bin export-ignore" > .gitattributes # (GPL violation, see bug 1637694)
 # git archive --worktree-attributes --format=tar --prefix=linux-firmware-%{checkout}/ %{checkout} | xz > linux-firmware-%{version}.tar.xz
 Source0:	%{name}-%{version}.tar.xz
-
-# zstream requests
-# We usually update the whole tarball, pulling all changes from upstream.
-# But zstream requests should be handled only by updating the specific firmwares.
-#
-# bug 1896597 - ice: Update to the Default OS DDP Package for ice driver
-# bug 1896598 - ice: Pull Comms Market Segment Package into RHEL 8.3
-Source1:	LICENSE.ice_enhanced
-Source2:	WHENCE
-Source3:	ice_comms-1.3.20.0.pkg
-Source4:	ice-1.3.16.0.pkg
-
-# bug 1895784 - CVE-2020-12321 linux-firmware: hardware: buffer overflow in bluetooth firmware [rhel-8.3.0.z]
-Source5:	ibt-17-16-1.sfi
-Source6:	ibt-17-2.sfi
-Source7:	ibt-18-16-1.sfi
-Source8:	ibt-18-2.sfi
-Source9:	ibt-19-0-0.sfi
-Source10:	ibt-19-0-1.sfi
-Source11:	ibt-19-0-4.sfi
-Source12:	ibt-19-16-4.sfi
-Source13:	ibt-19-240-1.sfi
-Source14:	ibt-19-240-4.sfi
-Source15:	ibt-19-32-0.sfi
-Source16:	ibt-19-32-1.sfi
-Source17:	ibt-19-32-4.sfi
-Source18:	ibt-20-0-3.sfi
-Source19:	ibt-20-1-3.sfi
-Source20:	ibt-20-1-4.sfi
-Source21:	ibt-hw-37.8.10-fw-22.50.19.14.f.bseq
 
 Provides:	kernel-firmware = %{version} xorg-x11-drv-ati-firmware = 7.0
 Obsoletes:	kernel-firmware < %{version} xorg-x11-drv-ati-firmware < 6.13.0-0.22
@@ -286,32 +256,6 @@ Firmware for Marvell Libertas SD 8787 Network Adapter
 
 %prep
 %setup -q -n linux-firmware-%{checkout}
-# BZ#1896597 and BZ#1896598 zstream request
-cp %{_sourcedir}/LICENSE.ice_enhanced LICENSE.ice_enhanced
-cp %{_sourcedir}/WHENCE WHENCE
-mkdir -p intel/ice/ddp-comms/
-cp %{_sourcedir}/ice_comms-1.3.20.0.pkg intel/ice/ddp-comms/ice_comms-1.3.20.0.pkg
-rm intel/ice/ddp/ice-1.3.4.0.pkg
-cp %{_sourcedir}/ice-1.3.16.0.pkg intel/ice/ddp/ice-1.3.16.0.pkg
-# BZ#1895784
-cp %{_sourcedir}/ibt-17-16-1.sfi intel/ibt-17-16-1.sfi
-cp %{_sourcedir}/ibt-17-2.sfi intel/ibt-17-2.sfi
-cp %{_sourcedir}/ibt-18-16-1.sfi intel/ibt-18-16-1.sfi
-cp %{_sourcedir}/ibt-18-2.sfi intel/ibt-18-2.sfi
-cp %{_sourcedir}/ibt-19-0-0.sfi intel/ibt-19-0-0.sfi
-cp %{_sourcedir}/ibt-19-0-1.sfi intel/ibt-19-0-1.sfi
-cp %{_sourcedir}/ibt-19-0-4.sfi intel/ibt-19-0-4.sfi
-cp %{_sourcedir}/ibt-19-16-4.sfi intel/ibt-19-16-4.sfi
-cp %{_sourcedir}/ibt-19-240-1.sfi intel/ibt-19-240-1.sfi
-cp %{_sourcedir}/ibt-19-240-4.sfi intel/ibt-19-240-4.sfi
-cp %{_sourcedir}/ibt-19-32-0.sfi intel/ibt-19-32-0.sfi
-cp %{_sourcedir}/ibt-19-32-1.sfi intel/ibt-19-32-1.sfi
-cp %{_sourcedir}/ibt-19-32-4.sfi intel/ibt-19-32-4.sfi
-cp %{_sourcedir}/ibt-20-0-3.sfi intel/ibt-20-0-3.sfi
-cp %{_sourcedir}/ibt-20-1-3.sfi intel/ibt-20-1-3.sfi
-cp %{_sourcedir}/ibt-20-1-4.sfi intel/ibt-20-1-4.sfi
-cp %{_sourcedir}/ibt-hw-37.8.10-fw-22.50.19.14.f.bseq intel/ibt-hw-37.8.10-fw-22.50.19.14.f.bseq
-
 %if 0
 git init .
 if [ -z "$GIT_COMMITTER_NAME" ]; then
@@ -448,6 +392,7 @@ sed -e 's/^/%%dir /' linux-firmware.dirs >> linux-firmware.files
 %{_firmwarepath}/iwlwifi-9260-*.ucode
 %{_firmwarepath}/iwlwifi-cc-a0-*.ucode
 %{_firmwarepath}/iwlwifi-Qu*.ucode
+%{_firmwarepath}/iwlwifi-ty-a0-gf-a0-59.ucode
 
 %files -n libertas-usb8388-firmware
 %license WHENCE LICENCE.Marvell
@@ -471,16 +416,22 @@ sed -e 's/^/%%dir /' linux-firmware.dirs >> linux-firmware.files
 
 %files -f linux-firmware.files
 %dir %{_firmwarepath}
-%license WHENCE LICENCE.* LICENSE.ice_enhanced
+%license WHENCE LICENCE.*
 %config(noreplace) %{_firmwarepath}/netronome/nic_AMDA*
 
 %changelog
-* Mon Dec 07 2020 Frantisek Hrbata <fhrbata@redhat.com> - 20200619-101.git3890db36
--  CVE-2020-12321 linux-firmware: hardware: buffer overflow in bluetooth firmware (rhbz 1895784)
+* Wed Jan 27 2021 Jan Stancek <jstancek@redhat.com> - 20201218-102.git05789708
+- Update to latest upstream linux-firmware image for assorted updates (rhbz 1918613)
 
-* Wed Nov 11 2020 Frantisek Hrbata <fhrbata@redhat.com> - 20200619-100.git3890db36
-- ice: Update to the Default OS DDP Package for ice driver (rhbz 1896597)
-- ice: Pull Comms Market Segment Package into RHEL 8.3 (rhbz 1896598)
+* Fri Dec 04 2020 Jan Stancek <jstancek@redhat.com> - 20201118-101.git7455a360
+- Update to latest upstream linux-firmware image for assorted updates
+- Include to support Intel AX210 Typhoon Peak - Bluetooth firmware support (rhbz 1897069)
+- Include support for the Qualcomm AX500-DBS (QCA6390) 802.11ax Wireless - firmware support (rhbz 1725913)
+
+* Thu Nov 05 2020 Jan Stancek <jstancek@redhat.com> - 20201022-100.gitdae4b4cd
+- Update to latest upstream linux-firmware image for assorted updates
+- ice: Pull Comms Market Segment Package (rhbz 1861491)
+- ice: Update to the Default OS DDP Package for ice driver (rhbz 1879278)
 
 * Fri Jun 19 2020 Frantisek Hrbata <fhrbata@redhat.com> - 20200619-99.git3890db36
 - Update to latest upstream linux-firmware image for assorted updates (rhbz 1847992)
