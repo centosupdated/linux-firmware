@@ -1,11 +1,11 @@
 %global debug_package %{nil}
-%global firmware_release 120
+%global firmware_release 121
 
 %global _firmwarepath	/usr/lib/firmware
 %define _binaries_in_noarch_packages_terminate_build 0
 
 Name:		linux-firmware
-Version:	20210511
+Version:	20210716
 Release:	%{firmware_release}%{?dist}
 Summary:	Firmware files used by the Linux kernel
 License:	GPL+ and GPLv2+ and MIT and Redistributable, no modification permitted
@@ -438,6 +438,34 @@ sed -e 's/^/%%dir /' linux-firmware.dirs >> linux-firmware.files
 %{_firmwarepath}/netronome/*
 
 %changelog
+* Wed May 12 2021 Peter Robinson <pbrobinson@fedoraproject.org> - 20210516-121
+- Update to upstream 20210716 release
+- update NXP 8897/8997 firmware images
+- rtlwifi: de-dupe rtl8723b/rtl8192e SDIO/USB WiFi firmware
+- Mediatek: update WiFi/bluetooth chip (MT7921)
+- Mediatek: update MT7915 firmware to 20201105
+- Mellanox: Add new mlxsw_spectrum firmware xx.2008.2946
+- cxgb4: Update firmware to revision 1.26.0.0
+- firmware/i915/guc: Add HuC v7.9.3 for TGL & DG1
+- firmware/i915/guc: Add GuC v62.0.3 for ADL-P
+- firmware/i915/guc: Add GuC v62.0.0 for all platforms
+- nvidia: fix symlinks for tu104/tu106 acr unload firmware
+- iwlwifi: new/updated 8000/9000/other from core60-51 release
+- Update firmware file for Intel Bluetooth AX210/201/200
+- rtw88: 8822c: Update normal firmware to v9.9.10
+- rtl_bt: Update RTL8852A BT(UART I/F) FW to 0xD9A8_A0CD
+- rtl_bt: Update RTL8822C BT(UART I/F) FW to 0x05A8_C6B4
+- rtl_bt: Update RTL8822C BT(USB I/F) FW to 0x09A8_A0CB
+- rtl_bt: Add rtl8761b/rtl8761bu firmware
+- QCA: Update Bluetooth firmware for QCA6174/QCA6390
+- QCA: Add Bluetooth firmware for WCN685x
+- amdgpu: update 21.20 vcn firmware for green sardine, renoir, navi10/12/14
+- amdgpu: add initial dimgrey cavefish firmware from 21.20
+- amdgpu: updated 21.20 firmware for: Picasso, green sardine, arcturus
+  vega10/12/20, navi10/12/14, raven1/2, renoir, navy flounder
+- cypress: update firmware: cyw54591/cyw43570 pcie
+- cypress: update firmware: cyw4373/cyw4356/cyw4354/cyw43455/cyw43430/cyw43340/cyw43012 sdio
+
 * Wed May 12 2021 Peter Robinson <pbrobinson@fedoraproject.org> - 20210511-120
 - Update to upstream 20210511 release
 - nvidia: Update Tegra194 XUSB firmware to v60.09
