@@ -438,7 +438,7 @@ sed -e 's/^/%%dir /' linux-firmware.dirs >> linux-firmware.files
 %{_firmwarepath}/netronome/*
 
 %changelog
-* Wed May 12 2021 Peter Robinson <pbrobinson@fedoraproject.org> - 20210516-121
+* Fri Jul 16 2021 Peter Robinson <pbrobinson@fedoraproject.org> - 20210716-121
 - Update to upstream 20210716 release
 - update NXP 8897/8997 firmware images
 - rtlwifi: de-dupe rtl8723b/rtl8192e SDIO/USB WiFi firmware
