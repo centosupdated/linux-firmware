@@ -1,11 +1,11 @@
 %global debug_package %{nil}
-%global firmware_release 122
+%global firmware_release 123
 
 %global _firmwarepath	/usr/lib/firmware
 %define _binaries_in_noarch_packages_terminate_build 0
 
 Name:		linux-firmware
-Version:	20210818
+Version:	20210919
 Release:	%{firmware_release}%{?dist}
 Summary:	Firmware files used by the Linux kernel
 License:	GPL+ and GPLv2+ and MIT and Redistributable, no modification permitted
@@ -205,13 +205,23 @@ for Linux.  Usage of the firmware is subject to the terms and conditions
 contained inside the provided LICENSE file. Please read it carefully.
 
 %package -n iwl7260-firmware
-Summary:	Firmware for Intel(R) Wireless WiFi Link 726x/8000/9000/AX200/AX201 Series Adapters
+Summary:	Firmware for Intel(R) Wireless WiFi Link 726x/8000/9000 Series Adapters
 License:	Redistributable, no modification permitted
 Epoch:		1
 Version:	25.30.13.0
 Release:	%{firmware_release}%{?dist}
 Requires:	linux-firmware-whence
 %description -n iwl7260-firmware
+This package contains the firmware required by the Intel wireless drivers
+for Linux.  Usage of the firmware is subject to the terms and conditions
+contained inside the provided LICENSE file. Please read it carefully.
+
+%package -n iwlax2xx-firmware
+Summary:	Firmware for Intel(R) Wireless WiFi Link AX2xx Series Adapters
+License:	Redistributable, no modification permitted
+Requires:	linux-firmware-whence
+Obsoletes:      iwl7260-firmware < 1:25.30.13.0-123
+%description -n iwlax2xx-firmware
 This package contains the firmware required by the Intel wireless drivers
 for Linux.  Usage of the firmware is subject to the terms and conditions
 contained inside the provided LICENSE file. Please read it carefully.
@@ -402,10 +412,13 @@ sed -e 's/^/%%dir /' linux-firmware.dirs >> linux-firmware.files
 %{_firmwarepath}/iwlwifi-8265-*.ucode*
 %{_firmwarepath}/iwlwifi-9000-*.ucode*
 %{_firmwarepath}/iwlwifi-9260-*.ucode*
+
+%files -n iwlax2xx-firmware
+%license LICENCE.iwlwifi_firmware
 %{_firmwarepath}/iwlwifi-cc-a0-*.ucode*
 %{_firmwarepath}/iwlwifi-Qu*.ucode*
-%{_firmwarepath}/iwlwifi-ty-a0-gf-a0*.ucode*
-%{_firmwarepath}/iwlwifi-ty-a0-gf-a0.pnvm*
+%{_firmwarepath}/iwlwifi-ty-a0*
+%{_firmwarepath}/iwlwifi-so-a0*
 
 %files -n libertas-usb8388-firmware
 %license LICENCE.Marvell
@@ -438,6 +451,20 @@ sed -e 's/^/%%dir /' linux-firmware.dirs >> linux-firmware.files
 %{_firmwarepath}/netronome/*
 
 %changelog
+* Sat Oct  2 2021 Peter Robinson <pbrobinson@fedoraproject.org> - 20210919-123
+- Update to upstream 20210919 release
+- Split Intel wireless AX2xx series to a separate package
+- qed: Add firmware 8.59.1.0
+- Update Intel Bluetooth firmware AX211/AX210/AX201/AX200/9560/9260/8265
+- Add firmware for mediatek bluetooth chip (MT7922)
+- Update firmware for mediatek bluetooth chip (MT7921)
+- Update AMD SEV firmware
+- amdgpu: add firmware for Yellow Carp
+- rtl_bt: Update RTL8852A/RTL8822C/RTL8822C firmware
+- rtl_nic: update firmware of RTL8153C
+- Mellanox: Add new mlxsw_spectrum firmware xx.2008.3326
+- iwlwifi: add FWs for new So device types with multiple RF modules
+
 * Sun Aug 22 2021 Peter Robinson <pbrobinson@fedoraproject.org> - 20210818-122
 - Update to upstream 20210818 release
 - amdgpu: revert back to older picasso/raven/raven2 sdma firmware
