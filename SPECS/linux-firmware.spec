@@ -1,12 +1,12 @@
-%global checkout d79c2677
+%global checkout 7a300505
 
-%global firmware_release 103
+%global firmware_release 104
 
 %global _firmwarepath	/usr/lib/firmware
 %define _binaries_in_noarch_packages_terminate_build 0
 
 Name:		linux-firmware
-Version:	20210702
+Version:	20211007
 Release:	%{firmware_release}.git%{checkout}%{?dist}
 Summary:	Firmware files used by the Linux kernel
 License:	GPL+ and GPLv2+ and MIT and Redistributable, no modification permitted
@@ -396,6 +396,8 @@ sed -e 's/^/%%dir /' linux-firmware.dirs >> linux-firmware.files
 %{_firmwarepath}/iwlwifi-Qu*.ucode
 %{_firmwarepath}/iwlwifi-ty-a0-gf-a0-*.ucode
 %{_firmwarepath}/iwlwifi-ty-a0-gf-a0*.pnvm
+%{_firmwarepath}/iwlwifi-so-a0-*.ucode
+%{_firmwarepath}/iwlwifi-so-a0-*.pnvm
 
 %files -n libertas-usb8388-firmware
 %license WHENCE LICENCE.Marvell
@@ -423,6 +425,12 @@ sed -e 's/^/%%dir /' linux-firmware.dirs >> linux-firmware.files
 %config(noreplace) %{_firmwarepath}/netronome/nic_AMDA*
 
 %changelog
+* Thu Oct 07 2021 Bruno Meneguele <bmeneg@redhat.com> - 20211007-104.git7a300505
+- Update to latest upstream linux-firmware image for assorted updates
+- Certain amdgpu firmware files cause random hangs with AMD Picasso/Raven Ridge APUs (rhbz 2000879)
+- Support Intel CNVi AX211 Garfield Peak2 on ADL - Bluetooth (rhbz 1923179)
+- Support Intel CNVi AX211 Garfield Peak2 on ADL - WIFI (rhbz 1923175)
+
 * Fri Jul 02 2021 Bruno Meneguele <bmeneg@redhat.com> - 20210702-103.gitd79c2677
 - Update to latest upstream linux-firmware image for assorted updates
 - Include support for the Qualcomm AX500-DBS (QCA6390) 802.11ax Wireless (rhbz 1725913)
