@@ -1,12 +1,12 @@
 %global debug_package %{nil}
-%global firmware_release 121
+%global firmware_release 123
 
 %global _firmwarepath	/usr/lib/firmware
 %define _binaries_in_noarch_packages_terminate_build 0
 
 Name:		linux-firmware
-Version:	20210716
-Release:	%{firmware_release}%{?dist}.1
+Version:	20211027
+Release:	%{firmware_release}%{?dist}
 Summary:	Firmware files used by the Linux kernel
 License:	GPL+ and GPLv2+ and MIT and Redistributable, no modification permitted
 URL:		http://www.kernel.org/
@@ -38,7 +38,7 @@ This package contains the WHENCE license file which documents the vendor license
 Summary:	Firmware for Intel(R) Wireless WiFi Link 100 Series Adapters
 License:	Redistributable, no modification permitted
 Version:	39.31.5.1
-Release:	%{firmware_release}%{?dist}.1
+Release:	%{firmware_release}%{?dist}
 Requires:	linux-firmware-whence
 %description -n iwl100-firmware
 This package contains the firmware required by the Intel wireless drivers
@@ -50,7 +50,7 @@ LICENSE file. Please read it carefully.
 Summary:	Firmware for Intel(R) Centrino Wireless-N 105 Series Adapters
 License:	Redistributable, no modification permitted
 Version:	18.168.6.1
-Release:	%{firmware_release}%{?dist}.1
+Release:	%{firmware_release}%{?dist}
 Requires:	linux-firmware-whence
 %description -n iwl105-firmware
 This package contains the firmware required by the Intel wireless drivers
@@ -62,7 +62,7 @@ LICENSE file. Please read it carefully.
 Summary:	Firmware for Intel(R) Centrino Wireless-N 135 Series Adapters
 License:	Redistributable, no modification permitted
 Version:	18.168.6.1
-Release:	%{firmware_release}%{?dist}.1
+Release:	%{firmware_release}%{?dist}
 Requires:	linux-firmware-whence
 %description -n iwl135-firmware
 This package contains the firmware required by the Intel wireless drivers
@@ -75,7 +75,7 @@ Summary:	Firmware for Intel® PRO/Wireless 1000 B/G/N network adaptors
 License:	Redistributable, no modification permitted
 Version:	39.31.5.1
 Epoch:		1
-Release:	%{firmware_release}%{?dist}.1
+Release:	%{firmware_release}%{?dist}
 Requires:	linux-firmware-whence
 %description -n iwl1000-firmware
 This package contains the firmware required by the Intel wireless drivers
@@ -87,7 +87,7 @@ LICENSE file. Please read it carefully.
 Summary:	Firmware for Intel(R) Centrino Wireless-N 2000 Series Adapters
 License:	Redistributable, no modification permitted
 Version:	18.168.6.1
-Release:	%{firmware_release}%{?dist}.1
+Release:	%{firmware_release}%{?dist}
 Requires:	linux-firmware-whence
 %description -n iwl2000-firmware
 This package contains the firmware required by the Intel wireless drivers
@@ -99,7 +99,7 @@ LICENSE file. Please read it carefully.
 Summary:	Firmware for Intel(R) Centrino Wireless-N 2030 Series Adapters
 License:	Redistributable, no modification permitted
 Version:	18.168.6.1
-Release:	%{firmware_release}%{?dist}.1
+Release:	%{firmware_release}%{?dist}
 Requires:	linux-firmware-whence
 %description -n iwl2030-firmware
 This package contains the firmware required by the Intel wireless drivers
@@ -112,7 +112,7 @@ Summary:	Firmware for Intel(R) Wireless WiFi Link 3160 Series Adapters
 License:	Redistributable, no modification permitted
 Epoch:		1
 Version:	25.30.13.0
-Release:	%{firmware_release}%{?dist}.1
+Release:	%{firmware_release}%{?dist}
 Requires:	linux-firmware-whence
 %description -n iwl3160-firmware
 This package contains the firmware required by the Intel wireless drivers
@@ -123,7 +123,7 @@ contained inside the provided LICENSE file. Please read it carefully.
 Summary:	Firmware for Intel® PRO/Wireless 3945 A/B/G network adaptors
 License:	Redistributable, no modification permitted
 Version:	15.32.2.9
-Release:	%{firmware_release}%{?dist}.1
+Release:	%{firmware_release}%{?dist}
 Requires:	linux-firmware-whence
 %description -n iwl3945-firmware
 This package contains the firmware required by the iwl3945 driver
@@ -134,7 +134,7 @@ contained inside the provided LICENSE file. Please read it carefully.
 Summary:	Firmware for Intel® PRO/Wireless 4965 A/G/N network adaptors
 License:	Redistributable, no modification permitted
 Version:	228.61.2.24
-Release:	%{firmware_release}%{?dist}.1
+Release:	%{firmware_release}%{?dist}
 Requires:	linux-firmware-whence
 %description -n iwl4965-firmware
 This package contains the firmware required by the iwl4965 driver
@@ -145,7 +145,7 @@ contained inside the provided LICENSE file. Please read it carefully.
 Summary:	Firmware for Intel® PRO/Wireless 5000 A/G/N network adaptors
 License:	Redistributable, no modification permitted
 Version:	8.83.5.1_1
-Release:	%{firmware_release}%{?dist}.1
+Release:	%{firmware_release}%{?dist}
 Requires:	linux-firmware-whence
 %description -n iwl5000-firmware
 This package contains the firmware required by the iwl5000 driver
@@ -156,7 +156,7 @@ contained inside the provided LICENSE file. Please read it carefully.
 Summary:	Firmware for Intel® PRO/Wireless 5150 A/G/N network adaptors
 License:	Redistributable, no modification permitted
 Version:	8.24.2.2
-Release:	%{firmware_release}%{?dist}.1
+Release:	%{firmware_release}%{?dist}
 Requires:	linux-firmware-whence
 %description -n iwl5150-firmware
 This package contains the firmware required by the iwl5150 driver
@@ -167,7 +167,7 @@ contained inside the provided LICENSE file. Please read it carefully.
 Summary:	Firmware for Intel(R) Wireless WiFi Link 6000 AGN Adapter
 License:	Redistributable, no modification permitted
 Version:	9.221.4.1
-Release:	%{firmware_release}%{?dist}.1
+Release:	%{firmware_release}%{?dist}
 Requires:	linux-firmware-whence
 %description -n iwl6000-firmware
 This package contains the firmware required by the Intel wireless drivers
@@ -178,7 +178,7 @@ contained inside the provided LICENSE file. Please read it carefully.
 Summary:	Firmware for Intel(R) Wireless WiFi Link 6005 Series Adapters
 License:	Redistributable, no modification permitted
 Version:	18.168.6.1
-Release:	%{firmware_release}%{?dist}.1
+Release:	%{firmware_release}%{?dist}
 Requires:	linux-firmware-whence
 %description -n iwl6000g2a-firmware
 This package contains the firmware required by the Intel wireless drivers
@@ -189,7 +189,7 @@ contained inside the provided LICENSE file. Please read it carefully.
 Summary:	Firmware for Intel(R) Wireless WiFi Link 6030 Series Adapters
 License:	Redistributable, no modification permitted
 Version:	18.168.6.1
-Release:	%{firmware_release}%{?dist}.1
+Release:	%{firmware_release}%{?dist}
 Requires:	linux-firmware-whence
 %description -n iwl6000g2b-firmware
 This package contains the firmware required by the Intel wireless drivers
@@ -200,7 +200,7 @@ contained inside the provided LICENSE file. Please read it carefully.
 Summary:	Firmware for Intel(R) Wireless WiFi Link 6050 Series Adapters
 License:	Redistributable, no modification permitted
 Version:	41.28.5.1
-Release:	%{firmware_release}%{?dist}.1
+Release:	%{firmware_release}%{?dist}
 Requires:	linux-firmware-whence
 %description -n iwl6050-firmware
 This package contains the firmware required by the Intel wireless drivers
@@ -212,7 +212,7 @@ Summary:	Firmware for Intel(R) Wireless WiFi Link 726x/8000/9000/AX200/AX201 Ser
 License:	Redistributable, no modification permitted
 Epoch:		1
 Version:	25.30.13.0
-Release:	%{firmware_release}%{?dist}.1
+Release:	%{firmware_release}%{?dist}
 Requires:	linux-firmware-whence
 %description -n iwl7260-firmware
 This package contains the firmware required by the Intel wireless drivers
@@ -416,6 +416,8 @@ sed -e 's/^/%%dir /' linux-firmware.dirs >> linux-firmware.files
 %{_firmwarepath}/iwlwifi-Qu*.ucode*
 %{_firmwarepath}/iwlwifi-ty-a0-gf-a0*.ucode*
 %{_firmwarepath}/iwlwifi-ty-a0-gf-a0.pnvm*
+%{_firmwarepath}/iwlwifi-so-a0-*.ucode*
+%{_firmwarepath}/iwlwifi-so-a0-*.pnvm*
 
 %files -n libertas-usb8388-firmware
 %license LICENCE.Marvell
@@ -448,6 +450,68 @@ sed -e 's/^/%%dir /' linux-firmware.dirs >> linux-firmware.files
 %{_firmwarepath}/netronome/*
 
 %changelog
+* Fri Nov 12 2021 Herton R. Krzesinski <herton@redhat.com> - 20211027-123
+- Update to upstream 20211027 release (rhbz 1986659). Changes since the
+  last update are noted on items below, copied from the git changelog
+  of upstream linux-firmware repository
+- Update AMD cpu microcode
+- QCA: Update Bluetooth firmware for WCN685x
+- bnx2x: Add FW 7.13.20.0
+- Mellanox: Add new mlxsw_spectrum firmware xx.2010.1006
+- Update NXP Management Complex firmware to version 10.28.1
+- Update firmware for MT7921 WiFi device
+- rtw89: 8852a: update fw to v0.13.30.0
+- Update firmware file for Intel Bluetooth 9462
+- Update firmware file for Intel Bluetooth 9560
+- Update firmware file for Intel Bluetooth AX201
+- Update firmware file for Intel Bluetooth AX211
+- Update firmware file for Intel Bluetooth AX210
+- Update firmware file for Intel Bluetooth 9260
+- Update firmware file for Intel Bluetooth AX200
+- brcm: Add 43455 based AP6255 NVRAM for the ACEPC T8 Mini PC
+- amdgpu: update VCN firmware for dimgrey cavefish
+- amdgpu: update VCN firmware for navy flounder
+- amdgpu: update VCN firmware for sienna cichlid
+- amdgpu: update VCN firmware for vangogh
+- amdgpu: update VCN firmware for renoir
+- amdgpu: update VCN firmware for picasso
+- amdgpu: update VCN firmware for raven2
+- amdgpu: update VCN firmware for raven
+- amdgpu: Add initial firmware for Beige Goby
+- cxgb4: Update firmware to revision 1.26.2.0
+- Update frimware for mediatek bluetooth chip (MT7921)
+- i915: Update ADLP DMC v2.12
+
+* Tue Sep 28 2021 Herton R. Krzesinski <herton@redhat.com> - 20210919-122
+- Update to upstream 20210919 release (rhbz 1979806). Changes since the
+  last update are noted on items below, copied from the git changelog
+  of upstream linux-firmware repository
+- qed: Add firmware 8.59.1.0
+- Update firmware file for Intel Bluetooth AX211/AX210/AX200/AX201
+- Update firmware file for Intel Bluetooth 9560/9260/8265
+- iwlwifi: add FWs for new So device types with multiple RF modules
+- amdgpu: add initial firmware for Yellow Carp
+- Add firmware for mediatek bluetooth chip (MT7922)
+- Update AMD SEV firmware
+- Update firmware for mediatek bluetooth chip (MT7921)
+- Update RTL8852A BT USB firmware to 0xD9A9_1D69
+- Update RTL8822C BT UART firmware to 0x05A9_1A4A
+- Update RTL8822C BT USB firmware to 0x09A9_1A4A
+- Mellanox: Add new mlxsw_spectrum firmware xx.2008.3326
+- Update firmware of RTL8153C
+- ice: update package file to 1.3.26.0
+- amdgpu: revert back to older raven2/raven/picasso sdma firmware
+- amdgpu: add initial vangogh support
+- amdgpu: update vega20/vega12/vega10/renoir/raven2/raven firmware from 21.30
+- amdgpu: update polaris12/picasso/dimgrey cavefish/flounder firmware from 21.30
+- amdgpu: update sienna cichlid/navi14/navi12/navi10 firmware from 21.30
+- amdgpu: update green sardine/arcturus firmware from 21.30
+- QCA: Updated firmware files for WCN3991
+- i915: Add v2.03 DMC for RKL
+- i915: Add v2.12 DMC for TGL
+- qca: Add firmware files for BT chip WCN6750
+- iwlwifi: add ty firmware from Core63-43
+
 * Mon Aug 09 2021 Mohan Boddu <mboddu@redhat.com> - 20210716-121.1
 - Rebuilt for IMA sigs, glibc 2.34, aarch64 flags
   Related: rhbz#1991688
