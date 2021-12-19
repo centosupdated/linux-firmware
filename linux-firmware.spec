@@ -1,11 +1,11 @@
 %global debug_package %{nil}
-%global firmware_release 126
+%global firmware_release 127
 
 %global _firmwarepath	/usr/lib/firmware
 %define _binaries_in_noarch_packages_terminate_build 0
 
 Name:		linux-firmware
-Version:	20211027
+Version:	20211216
 Release:	%{firmware_release}%{?dist}
 Summary:	Firmware files used by the Linux kernel
 License:	GPL+ and GPLv2+ and MIT and Redistributable, no modification permitted
@@ -464,6 +464,27 @@ sed -e 's/^/%%dir /' linux-firmware.dirs >> linux-firmware.files
 %{_firmwarepath}/mrvl/prestera/*
 
 %changelog
+* Thu Dec 16 2021 Peter Robinson <pbrobinson@fedoraproject.org> - 20211216-127
+- Update to upstream 20211216 release
+- Update AMD cpu microcode
+- amdgpu: add cyan skillfish firmware from 21.40
+- amdgpu: numerous firmware updates from 21.40
+- bnx2x: Add FW 7.13.21.0
+- cxgb4: Update firmware to revision 1.26.4.0
+- i915: Add DMC firmware v2.14 for ADL-P
+- iwlwifi: add new FWs from core64-96 release
+- iwlwifi: update 9000-family firmwares to core64-96
+- Updates for Intel Bluetooth 9260/9462/9560
+- Updates for Intel Bluetooth AX200/AX201/AX210/AX211
+- Update firmware for Mediatek Bluetooth (MT7921)
+- wilc1000: update WILC1000 firmware to v15.4.1
+- mrvl: prestera: Update Marvell Prestera Switchdev v4.0
+- QCA: Add Bluetooth firmware/default nvm file for WCN685x
+- rtl_bt: Update RTL8761B BT UART firmware to 0x0CA9_8A6B
+- rtl_bt: Update RTL8761B BT USB firmware to 0x09A9_8A6B
+- rtl_bt: Update RTL8852A BT USB firmware to 0xDBA9_6937
+- Update ath10k/QCA6174/hw3.0/board-2.bin
+
 * Thu Oct 28 2021 Peter Robinson <pbrobinson@fedoraproject.org> - 20211027-126
 - Update to upstream 20211027 release
 - Move Marvell Prestera Switchdev/ASIC firmware to subpackage
