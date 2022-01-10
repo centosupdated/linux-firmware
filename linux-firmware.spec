@@ -1,5 +1,5 @@
 %global debug_package %{nil}
-%global firmware_release 127
+%global firmware_release 128
 
 %global _firmwarepath	/usr/lib/firmware
 %define _binaries_in_noarch_packages_terminate_build 0
@@ -335,6 +335,7 @@ sed -i -e '/^iwlwifi/d' \
 	-i -e '/^libertas\/sd8686/d' \
 	-i -e '/^libertas\/usb8388/d' \
 	-i -e '/^mrvl\/sd8787/d' \
+	-i -e '/^mrvl\/prestera/d' \
 	-i -e '/^liquidio/d' \
 	-i -e '/^netronome/d' \
 	linux-firmware.files
@@ -464,6 +465,9 @@ sed -e 's/^/%%dir /' linux-firmware.dirs >> linux-firmware.files
 %{_firmwarepath}/mrvl/prestera/*
 
 %changelog
+* Mon Jan 10 2022 Adam Williamson <awilliam@redhat.com> - 20211216-128
+- Don't put Prestera firmwares in main package as well as subpackage
+
 * Thu Dec 16 2021 Peter Robinson <pbrobinson@fedoraproject.org> - 20211216-127
 - Update to upstream 20211216 release
 - Update AMD cpu microcode
