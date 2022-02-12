@@ -1,11 +1,11 @@
 %global debug_package %{nil}
-%global firmware_release 128
+%global firmware_release 129
 
 %global _firmwarepath	/usr/lib/firmware
 %define _binaries_in_noarch_packages_terminate_build 0
 
 Name:		linux-firmware
-Version:	20211216
+Version:	20220209
 Release:	%{firmware_release}%{?dist}
 Summary:	Firmware files used by the Linux kernel
 License:	GPL+ and GPLv2+ and MIT and Redistributable, no modification permitted
@@ -334,9 +334,9 @@ sed -i -e 's:^./::' linux-firmware.{files,dirs}
 sed -i -e '/^iwlwifi/d' \
 	-i -e '/^libertas\/sd8686/d' \
 	-i -e '/^libertas\/usb8388/d' \
-	-i -e '/^mrvl\/sd8787/d' \
-	-i -e '/^mrvl\/prestera/d' \
 	-i -e '/^liquidio/d' \
+	-i -e '/^mrvl\/prestera/d' \
+	-i -e '/^mrvl\/sd8787/d' \
 	-i -e '/^netronome/d' \
 	linux-firmware.files
 sed -i -e 's!^!/usr/lib/firmware/!' linux-firmware.{files,dirs}
@@ -465,6 +465,29 @@ sed -e 's/^/%%dir /' linux-firmware.dirs >> linux-firmware.files
 %{_firmwarepath}/mrvl/prestera/*
 
 %changelog
+* Wed Feb  9 2021 Peter Robinson <pbrobinson@fedoraproject.org> - 20220209-129
+- Update to upstream 20220209 release
+- i915: Add DMC firmware v2.16 for ADL-P
+- i915: Add GuC v69.0.3 for all platforms
+- mediatek: Update MT8173 VPU firmware to v1.1.7
+- mediatek: update firmware for MT7921 WiFi and bluetooth
+- mediatek: update firmware for MT7915
+- mediatek: add firmware for MT7916
+- Firmware updates for Intel Bluetooth 9260/9462/9560/AX200/AX201/AX210/AX211
+- iwlwifi: add new FWs from core63-136 release
+- iwlwifi: update 9000-family firmwares to core66-88
+- Mellanox: Add new mlxsw_spectrum firmware xx.2010.1232
+- add marvell CPT firmware images
+- WHENCE: add missing symlink for NanoPi R1
+- amdgpu: update yellow carp dmcub firmware
+- QCA: Add Bluetooth nvm file for WCN685x
+- QCA: Update Bluetooth WCN685x 2.1 firmware to 2.1.0-00324
+- QCA: Update Bluetooth WCN685x 2.0 firmware to 2.0.0-00609
+- cxgb4: Update firmware to revision 1.26.6.0
+- cnm: add chips&media wave521c firmware.
+- rtw88: 8822c: Update normal firmware to v9.9.11
+- rtw89: 8852a: update fw to v0.13.33.0
+
 * Mon Jan 10 2022 Adam Williamson <awilliam@redhat.com> - 20211216-128
 - Don't put Prestera firmwares in main package as well as subpackage
 
