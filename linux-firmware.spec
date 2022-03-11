@@ -1,11 +1,11 @@
 %global debug_package %{nil}
-%global firmware_release 129
+%global firmware_release 130
 
 %global _firmwarepath	/usr/lib/firmware
 %define _binaries_in_noarch_packages_terminate_build 0
 
 Name:		linux-firmware
-Version:	20220209
+Version:	20220310
 Release:	%{firmware_release}%{?dist}
 Summary:	Firmware files used by the Linux kernel
 License:	GPL+ and GPLv2+ and MIT and Redistributable, no modification permitted
@@ -465,7 +465,33 @@ sed -e 's/^/%%dir /' linux-firmware.dirs >> linux-firmware.files
 %{_firmwarepath}/mrvl/prestera/*
 
 %changelog
-* Wed Feb  9 2021 Peter Robinson <pbrobinson@fedoraproject.org> - 20220209-129
+* Thu Mar 10 2022 Peter Robinson <pbrobinson@fedoraproject.org> - 20220310-130
+- Update to upstream 20220310 release
+- Update AMD cpu microcode
+- ath11k: add links for WCN6855 hw2.1
+- ath11k: WCN6855 hw2.0: add WLAN.HSP.1.1-03125-QCAHSPSWPL_V1_V2_SILICONZ_LITE-3
+- ath11k: WCN6855 hw2.0: add board-2.bin and regdb.bin
+- add firmware for MT7986
+- update firmware for MT7921 WiFi device
+- update firmware for mediatek bluetooth chip(MT7921)
+- amdgpu: update picasso/raven/raven2 VCN firmware
+- amdgpu: Update GPU firmwares to the 21.50 release
+- amdgpu: add firmware for SDMA 5.2.7 IP block
+- amdgpu: add firmware for PSP 13.0.8 IP block
+- amdgpu: add firmware for DCN 3.1.6 IP block
+- amdgpu: add firmware for GC 10.3.7 IP block
+- rtw89: 8852a: update fw to v0.13.36.0
+- iwlwifi: add/Update new FWs from core68-60 release
+- Update Intel Bluetooth FW for 7265/8260/8265/9260/9462/9560/AX2xx
+- Update AMD SEV firmware
+- Mellanox: Add new mlxsw_spectrum firmware xx.2010.1406
+- rtl_bt: Update RTL8852A BT USB firmware to 0xDFB7_6D7A
+- rtl_bt: Update RTL8822C BT USB firmware to 0x19B7_6D7D
+- rtl_bt: Update RTL8822C BT UART firmware to 0x15B7_6D7D
+- wfx: update to firmware 3.14
+- wfx: add antenna configuration files
+
+* Wed Feb  9 2022 Peter Robinson <pbrobinson@fedoraproject.org> - 20220209-129
 - Update to upstream 20220209 release
 - i915: Add DMC firmware v2.16 for ADL-P
 - i915: Add GuC v69.0.3 for all platforms
