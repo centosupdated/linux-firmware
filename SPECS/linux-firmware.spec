@@ -1,6 +1,6 @@
 %global checkout d79c2677
 
-%global firmware_release 103
+%global firmware_release 104
 
 %global _firmwarepath	/usr/lib/firmware
 %define _binaries_in_noarch_packages_terminate_build 0
@@ -423,6 +423,9 @@ sed -e 's/^/%%dir /' linux-firmware.dirs >> linux-firmware.files
 %config(noreplace) %{_firmwarepath}/netronome/nic_AMDA*
 
 %changelog
+* Mon Nov 29 2021 Bruno Meneguele <bmeneg@redhat.com> - 20210702-104.gitd79c2677
+- Certain amdgpu firmware files cause random hangs with AMD Picasso / Raven Ridge APUs (rhbz 2018309)
+
 * Fri Jul 02 2021 Bruno Meneguele <bmeneg@redhat.com> - 20210702-103.gitd79c2677
 - Update to latest upstream linux-firmware image for assorted updates
 - Include support for the Qualcomm AX500-DBS (QCA6390) 802.11ax Wireless (rhbz 1725913)
