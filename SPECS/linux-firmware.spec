@@ -1,6 +1,6 @@
 %global checkout 6342082c
 
-%global firmware_release 106
+%global firmware_release 107
 
 %global _firmwarepath	/usr/lib/firmware
 %define _binaries_in_noarch_packages_terminate_build 0
@@ -18,6 +18,17 @@ BuildArch:	noarch
 #    This is still causing problems in RHEL9 (see bug 1959913) and because of that we should keep out of RHEL8 too
 # 2) git archive --worktree-attributes --format=tar --prefix=linux-firmware-%%{checkout}/ %%{checkout} | xz > linux-firmware-%%{version}.tar.xz
 Source0:	%{name}-%{version}.tar.xz
+
+# zstream (or post-beta) requests
+# We usually update the whole tarball, pulling all changes from upstream.
+# But zstream requests should be handled only by updating the specific firmwares.
+# BZ#2007902 request
+Source1:	regdb.bin
+Source2:	board-2.bin
+Source3:	amss.bin
+Source4:	m3.bin
+Source5:	Notice.txt
+Source6:	WHENCE
 
 Provides:	kernel-firmware = %{version} xorg-x11-drv-ati-firmware = 7.0
 Obsoletes:	kernel-firmware < %{version} xorg-x11-drv-ati-firmware < 6.13.0-0.22
@@ -258,6 +269,16 @@ Firmware for Marvell Libertas SD 8787 Network Adapter
 
 %prep
 %setup -q -n linux-firmware-%{checkout}
+
+# BZ#2007902 post-beta request
+mkdir -p ath11k/WCN6855/hw2.0/
+cp %{_sourcedir}/regdb.bin ath11k/WCN6855/hw2.0/regdb.bin
+cp %{_sourcedir}/board-2.bin ath11k/WCN6855/hw2.0/board-2.bin
+cp %{_sourcedir}/amss.bin ath11k/WCN6855/hw2.0/amss.bin
+cp %{_sourcedir}/m3.bin ath11k/WCN6855/hw2.0/m3.bin
+cp %{_sourcedir}/Notice.txt ath11k/WCN6855/hw2.0/Notice.txt
+cp %{_sourcedir}/WHENCE WHENCE
+
 %if 0
 git init .
 if [ -z "$GIT_COMMITTER_NAME" ]; then
@@ -425,6 +446,9 @@ sed -e 's/^/%%dir /' linux-firmware.dirs >> linux-firmware.files
 %config(noreplace) %{_firmwarepath}/netronome/nic_AMDA*
 
 %changelog
+* Sun Apr 03 2022 Augusto Caringi <acaringi@redhat.com> - 20220209-107.git6342082c
+- Support QCA WCN6856 v2.1 Module: WIFI firmware (rhbz 2007902)
+
 * Thu Feb 10 2022 Augusto Caringi <acaringi@redhat.com> - 20220209-106.git6342082c
 - Update to latest upstream linux-firmware image for assorted updates
 - Include AMD GPU firmware fix (rhbz 2031172)
