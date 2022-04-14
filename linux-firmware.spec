@@ -1,11 +1,11 @@
 %global debug_package %{nil}
-%global firmware_release 130
+%global firmware_release 131
 
 %global _firmwarepath	/usr/lib/firmware
 %define _binaries_in_noarch_packages_terminate_build 0
 
 Name:		linux-firmware
-Version:	20220310
+Version:	20220411
 Release:	%{firmware_release}%{?dist}
 Summary:	Firmware files used by the Linux kernel
 License:	GPL+ and GPLv2+ and MIT and Redistributable, no modification permitted
@@ -465,6 +465,22 @@ sed -e 's/^/%%dir /' linux-firmware.dirs >> linux-firmware.files
 %{_firmwarepath}/mrvl/prestera/*
 
 %changelog
+* Thu Apr 14 2022 Peter Robinson <pbrobinson@fedoraproject.org> - 20220411-131
+- Update to upstream 20220411 release
+- Update AMD cpu microcode
+- nvidia: add GA102/GA103/GA104/GA106/GA107 signed firmware
+- brcm: rename Rock960 NVRAM to AP6356S and link devices to it
+- Update firmware file for Intel Bluetooth 9260/9462/9560/AX200/AX201/AX210/AX211
+- amdgpu: update green navi10/12/14/renoir/sardine VCN firmware
+- update firmware for MT7921 WiFi device
+- update firmware for mediatek bluetooth chip (MT7921)
+- rtw88: 8821c: Update normal firmware to v24.11.00
+- ice: Add wireless edge file for Intel E800 series driver
+- ice: update ice DDP comms package to 1.3.31.0
+- amdgpu: update PSP 13.0.8 firmware
+- amdgpu: update GC 10.3.7 firmware
+- rtl_bt: Add firmware and config files for RTL8852B
+
 * Thu Mar 10 2022 Peter Robinson <pbrobinson@fedoraproject.org> - 20220310-130
 - Update to upstream 20220310 release
 - Update AMD cpu microcode
