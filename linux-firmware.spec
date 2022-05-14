@@ -1,11 +1,11 @@
 %global debug_package %{nil}
-%global firmware_release 131
+%global firmware_release 132
 
 %global _firmwarepath	/usr/lib/firmware
 %define _binaries_in_noarch_packages_terminate_build 0
 
 Name:		linux-firmware
-Version:	20220411
+Version:	20220509
 Release:	%{firmware_release}%{?dist}
 Summary:	Firmware files used by the Linux kernel
 License:	GPL+ and GPLv2+ and MIT and Redistributable, no modification permitted
@@ -465,6 +465,30 @@ sed -e 's/^/%%dir /' linux-firmware.dirs >> linux-firmware.files
 %{_firmwarepath}/mrvl/prestera/*
 
 %changelog
+* Mon May  9 2022 Peter Robinson <pbrobinson@fedoraproject.org> - 20220509-132
+- Update to upstream 20220509 release
+- mediatek: Update mt8183/mt8192/mt8195 SCP firmware
+- update firmware for mediatek bluetooth chip (MT7922)
+- update firmware for MT7922 WiFi device
+- ice: Update package to 1.3.28.0
+- i915: Add GuC v70.1.2 for DG2
+- i915: Add DMC v2.06 for DG2
+- i915: Add GuC v70.1.1 for all platforms
+- rtl_bt: Update RTL8852A BT USB firmware to 0xDBB7_C1D9
+- rtl_bt: Add firmware and config files for RTL8852C
+- rtw89: 8852c: add new firmware v0.27.20.0 for RTL8852C
+- amdgpu: update yellow carp DMCUB firmware
+- amdgpu: update psp_13_0_8 firmware
+- amdgpu: update gc_10_3_7_rlc firmware
+- amdgpu: update dcn_3_1_6_dmcub firmware
+- qcom: add firmware files for Adreno a220/a330/a420 & related generations
+- qcom: apq8096: add modem firmware
+- qcom: apq8096: add aDSP firmware
+- Mellanox: Add lc_ini_bundle for xx.2010.1006
+- Mellanox: xx.2010.1502: Distribute non-xz-compressed lc_ini_bundle
+- Mellanox: Add new mlxsw_spectrum firmware xx.2010.1502
+- Numerous additions/updates for various generations of ath11k/ath10k
+
 * Thu Apr 14 2022 Peter Robinson <pbrobinson@fedoraproject.org> - 20220411-131
 - Update to upstream 20220411 release
 - Update AMD cpu microcode
