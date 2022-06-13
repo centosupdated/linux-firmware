@@ -1,11 +1,11 @@
 %global debug_package %{nil}
-%global firmware_release 133
+%global firmware_release 134
 
 %global _firmwarepath	/usr/lib/firmware
 %define _binaries_in_noarch_packages_terminate_build 0
 
 Name:		linux-firmware
-Version:	20220509
+Version:	20220610
 Release:	%{firmware_release}%{?dist}
 Summary:	Firmware files used by the Linux kernel
 License:	GPL+ and GPLv2+ and MIT and Redistributable, no modification permitted
@@ -477,6 +477,26 @@ sed -e 's/^/%%dir /' linux-firmware.dirs >> linux-firmware.files
 %{_firmwarepath}/netronome/*
 
 %changelog
+* Fri Jun 10 2022 Peter Robinson <pbrobinson@fedoraproject.org> - 20220610-134
+- Update to upstream 20220610 release
+- add symlinks to AP6212 for StarFive based boards
+- wilc1000: update WILC1000 firmware to v15.6
+- add new FWs from core70-87 release
+- update 9000-family firmwares to core70-87
+- Update RTL8852A BT USB firmware to 0xDFB8_0634
+- replace mkdir by install
+- remove old unsupported iwlwifi 3160/7260/7265/8000/8265 firmware
+- Update mt8192 SCP firmware
+- WCN6855 hw2.0: update to WLAN.HSP.1.1-03125-QCAHSPSWPL_V1_V2_SILICONZ_LITE-3.6510.9
+- ath11k: move regdb.bin before board-2.bin
+- QCA9984 hw1.0: update firmware-5.bin to 10.4-3.9.0.2-00157
+- QCA9888 hw2.0: update board-2.bin
+- QCA9888 hw2.0: update firmware-5.bin to 10.4-3.9.0.2-00157
+- QCA4019 hw1.0: update board-2.bin
+- WCN3990 hw1.0: add board-2.bin
+- Update various AMDGPU firmware for 22.10
+- Update firmware for Intel Bluetooth 9462/9560/AX200/AX201/AX210/AX211
+
 * Thu May 26 2022 Peter Robinson <pbrobinson@fedoraproject.org> - 20220509-133
 - Split Mellanox Spectrum 1/2/3 Switches firmware to a sub package
 
