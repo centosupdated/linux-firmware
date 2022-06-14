@@ -1,5 +1,5 @@
 %global debug_package %{nil}
-%global firmware_release 134
+%global firmware_release 135
 
 %global _firmwarepath	/usr/lib/firmware
 %define _binaries_in_noarch_packages_terminate_build 0
@@ -14,6 +14,7 @@ BuildArch:	noarch
 
 Source0:	https://www.kernel.org/pub/linux/kernel/firmware/%{name}-%{version}.tar.xz
 Patch1:		0001-Add-support-for-compressing-firmware-in-copy-firmwar.patch
+Patch2:		AW-CM256SM-support.patch
 
 BuildRequires:	make
 Requires:	linux-firmware-whence
@@ -477,6 +478,9 @@ sed -e 's/^/%%dir /' linux-firmware.dirs >> linux-firmware.files
 %{_firmwarepath}/netronome/*
 
 %changelog
+* Tue Jun 14 2022 Peter Robinson <pbrobinson@fedoraproject.org> - 20220610-135
+- Fixes for Cypress AW-CM256SM WiFi module
+
 * Fri Jun 10 2022 Peter Robinson <pbrobinson@fedoraproject.org> - 20220610-134
 - Update to upstream 20220610 release
 - add symlinks to AP6212 for StarFive based boards
