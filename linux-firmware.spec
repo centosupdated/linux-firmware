@@ -1,11 +1,11 @@
 %global debug_package %{nil}
-%global firmware_release 135
+%global firmware_release 136
 
 %global _firmwarepath	/usr/lib/firmware
 %define _binaries_in_noarch_packages_terminate_build 0
 
 Name:		linux-firmware
-Version:	20220610
+Version:	20220708
 Release:	%{firmware_release}%{?dist}
 Summary:	Firmware files used by the Linux kernel
 License:	GPL+ and GPLv2+ and MIT and Redistributable, no modification permitted
@@ -14,7 +14,7 @@ BuildArch:	noarch
 
 Source0:	https://www.kernel.org/pub/linux/kernel/firmware/%{name}-%{version}.tar.xz
 Patch1:		0001-Add-support-for-compressing-firmware-in-copy-firmwar.patch
-Patch2:		AW-CM256SM-support.patch
+Patch2:		0001-WHENCE-Correct-dangling-symlinks.patch
 
 BuildRequires:	make
 Requires:	linux-firmware-whence
@@ -327,9 +327,6 @@ rm -f ctefx.bin* ctspeq.bin*
 
 # Remove superfluous infra files
 rm -f check_whence.py configure Makefile README
-
-# Remove executable bits from random firmware
-find . -type f -executable -exec chmod -x {} \;
 popd
 
 # Create file list but exclude firmwares that we place in subpackages
@@ -478,6 +475,34 @@ sed -e 's/^/%%dir /' linux-firmware.dirs >> linux-firmware.files
 %{_firmwarepath}/netronome/*
 
 %changelog
+* Sun Jul 17 2022 Peter Robinson <pbrobinson@fedoraproject.org> - 20220708-136
+- Update to upstream 20220708 release
+- WHENCE: Correct dangling symlinks
+- Correct WHENCE entry for wfx firmware
+- bnx2: Drop unsupported Broadcom NetXtremeII firmware
+- bnx2: drop unsupported firmwares
+- bnx2: sort firmware names in filesystem order
+- Remove old Broadcom Everest (bnx2x) v4/5 firmware
+- Drop Token Ring network firmwares
+- Drop TDA7706 radio firmware
+- Drop Intel WiMax firmware
+- Drop Computone IntelliPort Plus serial firmware
+- Drop ATM Ambassador devices firmware
+- brocade: drop old unsupported firmware revs
+- amdgpu: update yellow carp DMCUB firmware
+- update firmwares for MT7622/MT7921/MT7922 WiFi device
+- update firmware for mediatek bluetooth chips (MT7921/MT7922)
+- Update firmwares for Intel Bluetooth 9462/9560/AX200/AX201/AX210/AX211
+- mediatek: Add SCP firmware for MT8186
+- rtw88: 8822c: Update normal firmware to v9.9.13
+- amdgpu: update Yellow Carp VCN firmware
+- qed: update 8.59.1.0 firmware
+- Link some devices that ship with the AW-CM256SM
+- Add initial AzureWave AW-CM256SM NVRAM file
+- Remove the Pine64 Quartz copy of the RPi NVRAM
+- qca: Update firmware files for BT chip WCN6750.
+- QCA: Update Bluetooth WCN685x 2.1 firmware to 2.1.0-00409
+
 * Tue Jun 14 2022 Peter Robinson <pbrobinson@fedoraproject.org> - 20220610-135
 - Fixes for Cypress AW-CM256SM WiFi module
 
