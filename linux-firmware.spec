@@ -5,7 +5,7 @@
 %define _binaries_in_noarch_packages_terminate_build 0
 
 Name:		linux-firmware
-Version:	20220708
+Version:	20220815
 Release:	%{firmware_release}%{?dist}
 Summary:	Firmware files used by the Linux kernel
 License:	GPL+ and GPLv2+ and MIT and Redistributable, no modification permitted
@@ -14,7 +14,6 @@ BuildArch:	noarch
 
 Source0:	https://www.kernel.org/pub/linux/kernel/firmware/%{name}-%{version}.tar.xz
 Patch1:		0001-Add-support-for-compressing-firmware-in-copy-firmwar.patch
-Patch2:		0001-WHENCE-Correct-dangling-symlinks.patch
 
 BuildRequires:	make
 Requires:	linux-firmware-whence
@@ -523,6 +522,30 @@ sed -e 's/^/%%dir /' linux-firmware.dirs >> linux-firmware.files
 %{_firmwarepath}/netronome/*
 
 %changelog
+* Tue Aug 16 2022 Peter Robinson <pbrobinson@fedoraproject.org> - 20220815-138
+- Update to upstream 20220815 release
+- mediatek: Update mt8183/mt8192/mt8195 SCP firmware
+- mediatek: Add new mt8186 SOF firmware
+- ice: Update package to 1.3.30.0
+- QCA: Update Bluetooth WCN685x 2.1 firmware to 2.1.0-00438
+- brcm: Add nvram for Lenovo Yoga Tablet 2 830F/L and 1050F/L tablets
+- brcm: Add nvram for the Xiaomi Mi Pad 2 tablet
+- brcm: Add nvram for the Asus TF103C tablet
+- Add amd-ucode README file
+- qca: Update firmware files for BT chip WCN6750
+- Update firmware file for Intel Bluetooth 9462/9560/AX200/AX201/AX210/AX211
+- Mellanox: Add new mlxsw_spectrum firmware xx.2010.3020
+- qcom: Add firmware for Lenovo ThinkPad X13s
+- Add firmware for Cirrus CS35L41
+- i915: Add GuC v70.4.1 for DG2
+- i915: Add DMC v2.07 for DG2
+- amdgpu: update various GPUs to release 22.20
+- amdgpu: partially revert "amdgpu: update beige goby to release 22.20"
+- amdgpu: update psp 13.0.8 TA firmware
+- amdgpu: update DMCUB firmware for DCN 3.1.6
+- amdgpu: Update Yellow Carp VCN firmware
+- WHENCE: Fix dangling symlinks
+
 * Fri Aug 12 2022 Peter Robinson <pbrobinson@fedoraproject.org> - 20220708-137
 - Split out AMD/Intel/NVIDIA GPU firmware into sub packages
 
