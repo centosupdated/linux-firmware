@@ -1,6 +1,6 @@
 %global checkout 6342082c
 
-%global firmware_release 107
+%global firmware_release 108
 
 %global _firmwarepath	/usr/lib/firmware
 %define _binaries_in_noarch_packages_terminate_build 0
@@ -29,6 +29,8 @@ Source3:	amss.bin
 Source4:	m3.bin
 Source5:	Notice.txt
 Source6:	WHENCE
+# BZ#2121415 request
+Source7:	qed_init_values_zipped-8.59.1.0.bin
 
 Provides:	kernel-firmware = %{version} xorg-x11-drv-ati-firmware = 7.0
 Obsoletes:	kernel-firmware < %{version} xorg-x11-drv-ati-firmware < 6.13.0-0.22
@@ -278,6 +280,8 @@ cp %{_sourcedir}/amss.bin ath11k/WCN6855/hw2.0/amss.bin
 cp %{_sourcedir}/m3.bin ath11k/WCN6855/hw2.0/m3.bin
 cp %{_sourcedir}/Notice.txt ath11k/WCN6855/hw2.0/Notice.txt
 cp %{_sourcedir}/WHENCE WHENCE
+# BZ#2121415 z-stream request
+cp %{_sourcedir}/qed_init_values_zipped-8.59.1.0.bin qed/qed_init_values_zipped-8.59.1.0.bin
 
 %if 0
 git init .
@@ -446,6 +450,10 @@ sed -e 's/^/%%dir /' linux-firmware.dirs >> linux-firmware.files
 %config(noreplace) %{_firmwarepath}/netronome/nic_AMDA*
 
 %changelog
+* Wed Aug 31 2022 Augusto Caringi <acaringi@redhat.com> - 20220210-108.git6342082c
+- Update Marvel QED firmware to version 8.59.1.0
+- Fixes rhbz 2121415
+
 * Sun Apr 03 2022 Augusto Caringi <acaringi@redhat.com> - 20220209-107.git6342082c
 - Support QCA WCN6856 v2.1 Module: WIFI firmware (rhbz 2007902)
 
