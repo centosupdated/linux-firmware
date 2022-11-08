@@ -1,6 +1,1 @@
-SOURCES/amss.bin
-SOURCES/board-2.bin
-SOURCES/linux-firmware-20220210.tar.xz
-SOURCES/m3.bin
-SOURCES/qed_init_values_zipped-8.59.1.0.bin
-SOURCES/regdb.bin
+SOURCES/linux-firmware-20220726.tar.xz

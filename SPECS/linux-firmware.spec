@@ -1,12 +1,12 @@
-%global checkout 6342082c
+%global checkout 150864a4
 
-%global firmware_release 108
+%global firmware_release 110
 
 %global _firmwarepath	/usr/lib/firmware
 %define _binaries_in_noarch_packages_terminate_build 0
 
 Name:		linux-firmware
-Version:	20220210
+Version:	20220726
 Release:	%{firmware_release}.git%{checkout}%{?dist}
 Summary:	Firmware files used by the Linux kernel
 License:	GPL+ and GPLv2+ and MIT and Redistributable, no modification permitted
@@ -18,19 +18,6 @@ BuildArch:	noarch
 #    This is still causing problems in RHEL9 (see bug 1959913) and because of that we should keep out of RHEL8 too
 # 2) git archive --worktree-attributes --format=tar --prefix=linux-firmware-%%{checkout}/ %%{checkout} | xz > linux-firmware-%%{version}.tar.xz
 Source0:	%{name}-%{version}.tar.xz
-
-# zstream (or post-beta) requests
-# We usually update the whole tarball, pulling all changes from upstream.
-# But zstream requests should be handled only by updating the specific firmwares.
-# BZ#2007902 request
-Source1:	regdb.bin
-Source2:	board-2.bin
-Source3:	amss.bin
-Source4:	m3.bin
-Source5:	Notice.txt
-Source6:	WHENCE
-# BZ#2121415 request
-Source7:	qed_init_values_zipped-8.59.1.0.bin
 
 Provides:	kernel-firmware = %{version} xorg-x11-drv-ati-firmware = 7.0
 Obsoletes:	kernel-firmware < %{version} xorg-x11-drv-ati-firmware < 6.13.0-0.22
@@ -271,18 +258,6 @@ Firmware for Marvell Libertas SD 8787 Network Adapter
 
 %prep
 %setup -q -n linux-firmware-%{checkout}
-
-# BZ#2007902 post-beta request
-mkdir -p ath11k/WCN6855/hw2.0/
-cp %{_sourcedir}/regdb.bin ath11k/WCN6855/hw2.0/regdb.bin
-cp %{_sourcedir}/board-2.bin ath11k/WCN6855/hw2.0/board-2.bin
-cp %{_sourcedir}/amss.bin ath11k/WCN6855/hw2.0/amss.bin
-cp %{_sourcedir}/m3.bin ath11k/WCN6855/hw2.0/m3.bin
-cp %{_sourcedir}/Notice.txt ath11k/WCN6855/hw2.0/Notice.txt
-cp %{_sourcedir}/WHENCE WHENCE
-# BZ#2121415 z-stream request
-cp %{_sourcedir}/qed_init_values_zipped-8.59.1.0.bin qed/qed_init_values_zipped-8.59.1.0.bin
-
 %if 0
 git init .
 if [ -z "$GIT_COMMITTER_NAME" ]; then
@@ -322,6 +297,9 @@ rm -f ctefx.bin ctspeq.bin
 
 # Remove cxgb3 (T3 adapter) firmware (see bug 1503721)
 rm -rf cxgb3
+
+# Remove obsolete and password-protected vgxe firmware (see bug 2108051)
+rm -rf vxge
 
 # Remove superfluous infra files
 rm -f check_whence.py configure Makefile README
@@ -450,12 +428,23 @@ sed -e 's/^/%%dir /' linux-firmware.dirs >> linux-firmware.files
 %config(noreplace) %{_firmwarepath}/netronome/nic_AMDA*
 
 %changelog
-* Wed Aug 31 2022 Augusto Caringi <acaringi@redhat.com> - 20220210-108.git6342082c
-- Update Marvel QED firmware to version 8.59.1.0
-- Fixes rhbz 2121415
+* Tue Jul 26 2022 Jarod Wilson <jarod@redhat.com> - 20220726-110.git150864a4
+- Omit unused password-protected vxge firmware files from package (rhbz 2108051)
+- Pick up latest AMD GPU firmwares
 
-* Sun Apr 03 2022 Augusto Caringi <acaringi@redhat.com> - 20220209-107.git6342082c
-- Support QCA WCN6856 v2.1 Module: WIFI firmware (rhbz 2007902)
+* Wed Jul 13 2022 Jarod Wilson <jarod@redhat.com> - 20220713-109.gitdfa29317
+- Update to latest upstream linux-firmware image for assorted updates
+- Include even newer qed firmware update (rhbz 2040269)
+
+* Fri Jun 03 2022 Jarod Wilson <jarod@redhat.com> - 20220517-108.git251d2900
+- Bump NVR due to conflict with late 8.6 iwl firmware package versioning
+
+* Wed May 18 2022 Jarod Wilson <jarod@redhat.com> - 20220517-107.git251d2900
+- Update to latest upstream linux-firmware image for assorted updates
+- Include latest qed firmware update (rhbz 2040269)
+- Include latest bnx2x firmware update (rhbz 2040273)
+- Include latest ice firmware update (rhbz 2059384, rhbz 2081543)
+- Include latest Qualcomm firmware update (rhbz 2062871)
 
 * Thu Feb 10 2022 Augusto Caringi <acaringi@redhat.com> - 20220209-106.git6342082c
 - Update to latest upstream linux-firmware image for assorted updates
