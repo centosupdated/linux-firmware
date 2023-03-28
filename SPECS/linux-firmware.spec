@@ -1,12 +1,12 @@
-%global checkout 150864a4
+%global checkout 83f1d778
 
-%global firmware_release 110
+%global firmware_release 113
 
 %global _firmwarepath	/usr/lib/firmware
 %define _binaries_in_noarch_packages_terminate_build 0
 
 Name:		linux-firmware
-Version:	20220726
+Version:	20230217
 Release:	%{firmware_release}.git%{checkout}%{?dist}
 Summary:	Firmware files used by the Linux kernel
 License:	GPL+ and GPLv2+ and MIT and Redistributable, no modification permitted
