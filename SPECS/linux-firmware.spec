@@ -1,11 +1,11 @@
 %global debug_package %{nil}
-%global firmware_release 127
+%global firmware_release 132
 
 %global _firmwarepath	/usr/lib/firmware
 %define _binaries_in_noarch_packages_terminate_build 0
 
 Name:		linux-firmware
-Version:	20220708
+Version:	20230210
 Release:	%{firmware_release}%{?dist}
 Summary:	Firmware files used by the Linux kernel
 License:	GPL+ and GPLv2+ and MIT and Redistributable, no modification permitted
@@ -17,7 +17,18 @@ BuildArch:	noarch
 # tarball from upstream, make sure you remove the file above.
 Source0:	https://www.kernel.org/pub/linux/kernel/firmware/%{name}-%{version}.tar.xz
 Patch1:		0001-Add-support-for-compressing-firmware-in-copy-firmwar.patch
+# Updated amdgpu firmware requested for https://bugzilla.redhat.com/show_bug.cgi?id=2047462
+Patch2:		0002-amdgpu-Update-GC-11.0.1-firmware.patch
+# Updated Atheros firmware requested for https://bugzilla.redhat.com/show_bug.cgi?id=2169013
+Patch3:		0003-ath10k-WCN3990-hw1.0-update-board-2.bin.patch
+Patch4:		0004-ath10k-QCA6174-hw3.0-update-firmware-sdio-6.bin-to-v.patch
+Patch5:		0005-ath11k-IPQ5018-hw1.0-add-board-2.bin.patch
+Patch6:		0006-ath11k-IPQ5018-hw1.0-add-to-WLAN.HK.2.6.0.1-00861-QC.patch
+Patch7:		0007-ath11k-WCN6750-hw1.0-update-board-2.bin.patch
+Patch8:		0008-ath11k-WCN6855-hw2.0-update-board-2.bin.patch
+Patch9:		0009-ath11k-WCN6855-hw2.0-update-to-WLAN.HSP.1.1-03125-QC.patch
 
+BuildRequires:	git-core
 BuildRequires:	make
 Requires:	linux-firmware-whence
 Provides:	kernel-firmware = %{version}
@@ -264,7 +275,7 @@ Requires:	linux-firmware-whence
 Firmware for Netronome Smart NICs
 
 %prep
-%autosetup -p1
+%autosetup -S git -p1
 
 # Due GPL violation, we don't want to ship this file even in the src.rpm,
 # which means instead of removing it here, the tarball should not have it
@@ -450,6 +461,260 @@ sed -e 's/^/%%dir /' linux-firmware.dirs >> linux-firmware.files
 %{_firmwarepath}/netronome/*
 
 %changelog
+* Thu Feb 16 2023 Herton R. Krzesinski <herton@redhat.com> - 20230210-132
+- Update ath10k/ath11k firmware (rhbz 2169013):
+  ath11k: WCN6855 hw2.0: update to WLAN.HSP.1.1-03125-QCAHSPSWPL_V1_V2_SILICONZ_LITE-3.6510.23
+  ath11k: WCN6855 hw2.0: update board-2.bin
+  ath11k: WCN6750 hw1.0: update board-2.bin
+  ath11k: IPQ5018 hw1.0: add to WLAN.HK.2.6.0.1-00861-QCAHKSWPL_SILICONZ-1
+  ath11k: IPQ5018 hw1.0: add board-2.bin
+  ath10k: QCA6174 hw3.0: update firmware-sdio-6.bin to version WLAN.RMH.4.4.1-00174
+  ath10k: WCN3990 hw1.0: update board-2.bin
+- Ship new firmware files using patch/git apply instead of as rpm sources.
+
+* Tue Feb 14 2023 Herton R. Krzesinski <herton@redhat.com> - 20230210-131
+- Update amdgpu/gc_11_0_1_rlc.bin file from the following linux-firmware commit:
+  commit c0a0bc2 - amdgpu: Update GC 11.0.1 firmware (rhbz 2047462).
+
+* Mon Feb 13 2023 Herton R. Krzesinski <herton@redhat.com> - 20230210-130
+- Update to upstream 20230210 release (rhbz 2047488).
+  Changes since the last update are noted on items below, copied from
+  the git changelog of upstream linux-firmware repository.
+- linux-firmware: Update AMD cpu microcode
+- brcm: revert firmware files for Cypress devices
+- brcm: restore previous firmware file for BCM4329 device
+- rtw88: 8822c: Update normal firmware to v9.9.14
+- i915: Add DMC v2.11 for MTL
+- linux-firmware: Add firmware for Cirrus CS35L41 on UM3402 ASUS Laptop
+- linux-firmware: Add missing tuning files for HP Laptops using Cirrus Amps
+- i915: Add DMC v2.18 for ADLP
+- amdgpu: Add VCN 4.0.2 firmware
+- amdgpu: Add PSP 13.0.4 firmware
+- amdgpu: Add SDMA 6.0.1 fimware
+- amdgpu: Add GC 11.0.1 firmware
+- amdgpu: Add DCN 3.1.4 firmware
+- iwlwifi: remove old intermediate 5.15+ firmwares
+- iwlwifi: remove 5.10 and 5.15 intermediate old firmwares
+- iwlwifi: remove 5.4 and 5.10 intermediate old firmwares
+- iwlwifi: remove 4.19 and 5.4 intermediate old firmwares
+- iwlwifi: remove old unsupported older than 4.14 LTS
+- linux-firmware: update firmware for MT7921 WiFi device
+- linux-firmware: update firmware for mediatek bluetooth chip (MT7921)
+- amdgpu: update vangogh firmware
+- linux-firmware: Update firmware file for Intel Bluetooth AX201
+- linux-firmware: Update firmware file for Intel Bluetooth AX211
+- linux-firmware: Update firmware file for Intel Bluetooth AX210
+- linux-firmware: Update firmware file for Intel Bluetooth AX200
+- linux-firmware: Update firmware file for Intel Bluetooth 9560
+- linux-firmware: Update firmware file for Intel Bluetooth 9260
+- brcm: add configuration files for CyberTan WC121
+- qcom: add firmware files for Adreno A200
+- rtw89: 8852c: update fw to v0.27.56.10
+- QCA: Add Bluetooth firmware for QCA2066
+- amdgpu: add VCN4.0.4 firmware from amd-5.4
+- amdgpu: add SMU13.0.7 firmware from amd-5.4
+- amdgpu: add SDMA6.0.2 firmware from amd-5.4
+- amdgpu: add PSP13.0.7 firmware from amd-5.4
+- amdgpu: add GC11.0.2 firmware from amd-5.4
+- amdgpu: add DCN3.2.1 firmware from amd-5.4
+- amdgpu: update VCN4.0.0 firmware from amd-5.4
+- amdgpu: update SMU13.0.0 firmware from amd-5.4
+- amdgpu: update SDMA6.0.0 firmware from amd-5.4
+- amdgpu: update PSP13.0.0 firmware from amd-5.4
+- amdgpu: update GC11.0.0 firmware from amd-5.4
+- iwlwifi: add new FWs from core76-35 release
+- iwlwifi: update cc/Qu/QuZ firmwares for core76-35 release
+- iwlwifi: add new FWs from core75-47 release
+- iwlwifi: update 9000-family firmwares to core75-47
+- amdgpu: update renoir DMCUB firmware
+- amdgpu: Update renoir PSP firmware
+- amdgpu: update copyright date for LICENSE.amdgpu
+- linux-firmware: update firmware for MT7921 WiFi device
+- linux-firmware: update firmware for MT7922 WiFi device
+- linux-firmware: update firmware for mediatek bluetooth chip (MT7922)
+- cxgb4: Update firmware to revision 1.27.1.0
+- qca: Update firmware files for BT chip WCN6750
+- rtw89: 8852c: update fw to v0.27.56.9
+- rtw89: 8852c: update fw to v0.27.56.8
+
+* Thu Dec 15 2022 Herton R. Krzesinski <herton@redhat.com> - 20221214-129
+- Update to upstream 20221012 release (rhbz 2153045, 2047484).
+  Changes since the last update are noted on items below, copied from
+  the git changelog of upstream linux-firmware repository.
+- amdgpu: updated navi10 firmware for amd-5.4
+- amdgpu: updated yellow carp firmware for amd-5.4
+- amdgpu: updated raven2 firmware for amd-5.4
+- amdgpu: updated raven firmware for amd-5.4
+- amdgpu: updated PSP 13.0.8 firmware for amd-5.4
+- amdgpu: updated GC 10.3.7 RLC firmware for amd-5.4
+- amdgpu: updated vega20 firmware for amd-5.4
+- amdgpu: updated PSP 13.0.5 firmware for amd-5.4
+- amdgpu: add VCN 4.0.0 firmware for amd-5.4
+- amdgpu: add SMU 13.0.0 firmware for amd-5.4
+- amdgpu: Add SDMA 6.0.0 firmware for amd-5.4
+- amdgpu: add PSP 13.0.0 firmware for amd-5.4
+- amdgpu: add GC 11.0.0 firmware for amd-5.4
+- amdgpu: add DCN 3.2.0 firmware for amd-5.4
+- amdgpu: updated vega10 firmware for amd-5.4
+- amdgpu: updated beige goby firmware for amd-5.4
+- amdgpu: updated dimgrey cavefish firmware for amd-5.4
+- amdgpu: updated vangogh firmware for amd-5.4
+- amdgpu: updated picasso firmware for amd-5.4
+- amdgpu: updated navy flounder firmware for amd-5.4
+- amdgpu: updated green sardine firmware for amd-5.4
+- amdgpu: updated sienna cichlid firmware for amd-5.4
+- amdgpu: updated arcture firmware for amd-5.4
+- amdgpu: updated navi14 firmware for amd-5.4
+- amdgpu: updated renoir firmware for amd-5.4
+- amdgpu: updated navi12 firmware for amd-5.4
+- amdgpu: updated aldebaran firmware for amd-5.4
+- sr150 : Add NXP SR150 UWB firmware
+- brcm: add/update firmware files for brcmfmac driver
+- rtl_bt: Update RTL8821C BT(USB I/F) FW to 0x75b8_f098
+- amdgpu: update sdma_5.2.7 firmware
+- QCA: Add Bluetooth firmware for WCN785x This adds required Bluetooth firmware
+  files for QCA WCN785x. The image version is 2.0.0-00515.
+- linux-firmware: update firmware for MT7916
+- linux-firmware: update firmware for MT7915
+- i915: Add DMC v2.08 for DG2
+- amdgpu: update green sardine DMCUB firmware
+- i915: Add DMC v2.10 for MTL
+- linux-firmware: update firmware for MT7986
+- linux-firmware: update firmware for mediatek bluetooth chip (MT7921)
+- linux-firmware: update firmware for MT7921 WiFi device
+- linux-firmware: Update firmware file for Intel Bluetooth 9462
+- linux-firmware: Update firmware file for Intel Bluetooth 9560
+- linux-firmware: Update firmware file for Intel Bluetooth AX201
+- linux-firmware: Update firmware file for Intel Bluetooth AX211
+- linux-firmware: Update firmware file for Intel Bluetooth AX210
+- linux-firmware: Update firmware file for Intel Bluetooth AX200
+- amdgpu: update DMCUB firmware for DCN 3.1.6
+- rtl_bt: Update RTL8822C BT UART firmware to 0xFFB8_ABD6
+- rtl_bt: Update RTL8822C BT USB firmware to 0xFFB8_ABD3
+- WHENCE: mrvl: prestera: Add WHENCE entries for newly updated 4.1 FW images
+- mrvl: prestera: Update Marvell Prestera Switchdev FW to v4.1
+- iwlwifi: add new FWs from core74_pv-60 release
+- qcom: drop split a530_zap firmware file
+- qcom/vpu-1.0: drop split firmware in favour of the mbn file
+- qcom/venus-4.2: drop split firmware in favour of the mbn file
+- qcom/venus-4.2: replace split firmware with the mbn file
+- qcom/venus-1.8: replace split firmware with the mbn file
+- linux-firmware: Add firmware for Cirrus CS35L41 on new ASUS Laptop
+- iwlwifi: add new PNVM binaries from core74-44 release
+- iwlwifi: add new FWs from core69-81 release
+- qcom: update venus firmware files for VPU-2.0
+- qcom: remove split SC7280 venus firmware images
+- qcom: update venus firmware file for v5.4
+- qcom: replace split SC7180 venus firmware images with symlink
+- rtw89: 8852b: update fw to v0.27.32.1
+- rtlwifi: update firmware for rtl8192eu to v35.7
+- rtlwifi: Add firmware v4.0 for RTL8188FU
+- i915: Add HuC 7.10.3 for DG2
+- cnm: update chips&media wave521c firmware.
+- brcm: add symlink for Pi Zero 2 W NVRAM file
+- linux-firmware: Add firmware for Cirrus CS35L41 on ASUS Laptops
+- linux-firmware: Add firmware for Cirrus CS35L41 on Lenovo Laptops
+- linux-firmware: Add firmware for Cirrus CS35L41 on HP Laptops
+- rtw89: 8852b: add initial fw v0.27.32.0
+- iwlwifi: add new FWs from core72-129 release
+- iwlwifi: update 9000-family firmwares to core72-129
+
+* Wed Oct 26 2022 Frantisek Hrbata <fhrbata@redhat.com> - 20221012-128
+- Update to upstream 20221012 release (rhbz 2121447).
+  Changes since the last update are noted on items below, copied from
+  the git changelog of upstream linux-firmware repository.
+- rtl_bt: Update RTL8852C BT USB firmware to 0xD5B8_A40A
+- amdgpu: update GC 10.3.6 RLC firmware
+- amdgpu: update GC 10.3.7 RLC firmware
+- amdgpu: update Yellow Carp RLC firmware
+- amdgpu: update Beige Goby RLC firmware
+- amdgpu: update Dimgrey Cavefish RLC firmware
+- amdgpu: update Navy Flounder RLC firmware
+- amdgpu: update Sienna Cichlid RLC firmware
+- mediatek: Update mt8195 SOF firmware to v0.4.1
+- qcom: add squashed version of a530 zap shader
+- rtw89: 8852c: update fw to v0.27.56.1
+- rtw89: 8852c: update fw to v0.27.56.0
+- mediatek: Update mt8186 SCP firmware
+- linux-firmware: Update AMD cpu microcode
+- mediatek: mt8195: Update scp.img to v2.0.11956
+- mediatek: Add new mt8195 SOF firmware
+- mediatek: Update mt8186 SOF firmware to v0.2.1
+- linux-firmware: update firmware for mediatek bluetooth chip (MT7922)
+- rtl_bt: Update RTL8852A BT USB firmware to 0xD9B8_8207
+- linux-firmware: update firmware for mediatek bluetooth chip (MT7921)
+- linux-firmware: update firmware for MT7922 WiFi device
+- linux-firmware: update firmware for MT7921 WiFi device
+- cxgb4: Update firmware to revision 1.27.0.0
+- i915: Add versionless HuC files for current platforms
+- i915: Add GuC v70.5.1 for DG1, DG2, TGL and ADL-P
+- qca: Update firmware files for BT chip WCN3991.
+- Removing crnv32
+- amdgpu: update yellow carp DMCUB firmware
+- amdgpu: add firmware for VCN 3.1.2 IP block
+- amdgpu: add firmware for SDMA 5.2.6 IP block
+- amdgpu: add firmware for PSP 13.0.5 IP block
+- amdgpu: add firmware for GC 10.3.6 IP block
+- amdgpu: add firmware for DCN 3.1.5 IP block
+- qcom: rename Lenovo ThinkPad X13s firmware paths
+- rtw89: 8852c: update fw to v0.27.42.0
+- rtw89: 8852c: update fw to v0.27.36.0
+- Mellanox: Add new mlxsw_spectrum firmware xx.2010.3146
+- amdgpu: update beige goby VCN firmware
+- amdgpu: update dimgrey cavefish VCN firmware
+- amdgpu: update navy flounder VCN firmware
+- amdgpu: update sienna cichlid VCN firmware
+- rtl_bt: Update RTL8852C BT USB firmware to 0xDFB8_5A33
+- mediatek: reference the LICENCE file for MediaTek firmwares
+- mediatek: Add new mt8186 SOF firmware
+- ice: Update package to 1.3.30.0
+- QCA: Update Bluetooth WCN685x 2.1 firmware to 2.1.0-00438
+- brcm: Add nvram for Lenovo Yoga Tablet 2 830F/L and 1050F/L tablets
+- brcm: Add nvram for the Xiaomi Mi Pad 2 tablet
+- brcm: Add nvram for the Asus TF103C tablet
+- Add amd-ucode README file
+- qca: Update firmware files for BT chip WCN6750.      This commit will update required firmware files for WCN6750.
+- amdgpu: Update Yellow Carp VCN firmware
+- linux-firmware: Update firmware file for Intel Bluetooth 9462
+- linux-firmware: Update firmware file for Intel Bluetooth 9462
+- linux-firmware: Update firmware file for Intel Bluetooth 9560
+- linux-firmware: Update firmware file for Intel Bluetooth 9560
+- linux-firmware: Update firmware file for Intel Bluetooth AX201
+- linux-firmware: Update firmware file for Intel Bluetooth AX201
+- linux-firmware: Update firmware file for Intel Bluetooth AX211
+- linux-firmware: Update firmware file for Intel Bluetooth AX211
+- linux-firmware: Update firmware file for Intel Bluetooth AX210
+- linux-firmware: Update firmware file for Intel Bluetooth AX200
+- linux-firmware: Update firmware file for Intel Bluetooth AX201
+- Mellanox: Add new mlxsw_spectrum firmware xx.2010.3020
+- qcom: Add firmware for Lenovo ThinkPad X13s
+- linux-firmware: Add firmware for Cirrus CS35L41
+- i915: Add GuC v70.4.1 for DG2
+- i915: Add DMC v2.07 for DG2
+- amdgpu partially revert "amdgpu: update beige goby to release 22.20"
+- mediatek: Update mt8183/mt8192/mt8195 SCP firmware
+- amdgpu: update renoir to release 22.20
+- amdgpu: update beige goby to release 22.20
+- amdgpu: update yellow carp to release 22.20
+- amdgpu: update dimgrey cavefish to release 22.20
+- amdgpu: update vega20 to release 22.20
+- amdgpu: update vega12 to release 22.20
+- amdgpu: update raven to release 22.20
+- amdgpu: update navy flounder to release 22.20
+- amdgpu: update vega10 to release 22.20
+- amdgpu: update sienna cichlid to release 22.20
+- amdgpu: update navi14 to release 22.20
+- amdgpu: update green sardine to release 22.20
+- amdgpu: update vangogh to release 22.20
+- amdgpu: update navi12 to release 22.20
+- amdgpu: update navi10 to release 22.20
+- amdgpu: update picasso to release 22.20
+- amdgpu: update aldebaran to release 22.20
+- amdgpu: update psp 13.0.8 TA firmware
+- WHENCE: Fix the dangling symlinks fix
+- amdgpu: update DMCUB firmware for DCN 3.1.6
+- WHENCE: Correct dangling symlinks
+
 * Mon Jul 11 2022 Patrick Talbert <ptalbert@redhat.com> - 20220708-127
 - Update compressed firmware support patch for upstream changes
 - Update to upstream 20220708 release (rhbz 2040281, 2045911, 2105392).

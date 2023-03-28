@@ -1,0 +1,26 @@
+From 024cc5eb2e722a78502e04e8f7368381da150ac4 Mon Sep 17 00:00:00 2001
+From: Kalle Valo <kvalo@qca.qualcomm.com>
+Date: Wed, 15 Feb 2023 10:52:22 +0200
+Subject: [PATCH 3/9] ath10k: WCN3990 hw1.0: update board-2.bin
+
+Signed-off-by: Kalle Valo <kvalo@qca.qualcomm.com>
+---
+ ath10k/WCN3990/hw1.0/board-2.bin | Bin 461060 -> 513892 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+
+diff --git a/ath10k/WCN3990/hw1.0/board-2.bin b/ath10k/WCN3990/hw1.0/board-2.bin
+index d86c086196b5284f757181641be14aeb755bbc3e..7b83401f9a081cee311329c63f0e85e7cc67fa4e 100644
+GIT binary patch
+delta 891
+zcmZpfB=cmQd_xOk3sVbo3rh=Y3)>cU7S72H+$_^Ku(NPXcd=!anyz<=NnSp{F)A?B
+z)yLS(AeWJWf#F6P0|O%i3k#45Walm17+_%Hub`kHFNXwxd<6xN3NaucU2<~c+)dMS
+zm$2mLfb@dQf&f_v8)UFJ5C8?KDG9VSdh!Po+35+F8Lvc0OG_&#h>3wnkUjDcn<y8Z
+z{Lw^gdIB4x4u}w&oG^cz71#zaAt?#;mK5>)%>fH;=z=4R(Qf*~EGBaWq}UpbE``At
+HT~~Ag%(InX
+
+delta 23
+ecmaE|PQGQ5OhXG}3sVbo3rh=Y3)>cU7ES<bT?bhJ
+
+-- 
+2.38.1
+

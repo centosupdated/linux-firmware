@@ -1,4 +1,4 @@
-From 7eec2b56f54c778d5bd6e7aea49ee03e3b76e769 Mon Sep 17 00:00:00 2001
+From bf432ba7d9d00c0848dfe7706b42b68f3dcd9012 Mon Sep 17 00:00:00 2001
 From: Peter Robinson <pbrobinson@gmail.com>
 Date: Fri, 22 Jan 2021 20:36:23 +0000
 Subject: [PATCH v2] Add support for compressing firmware in copy-firmware.sh
@@ -8,7 +8,6 @@ At this stage the only supported compression methis is "xz -C crc32" but
 this option brings significant benefits.
 
 Signed-off-by: Peter Robinson <pbrobinson@gmail.com>
----
 
 v2: quote filename for xz command
 
@@ -16,25 +15,26 @@ Conflicts:
 - Replace 'mkdir -p' with 'install -d' to apply after upstream eaee2dacc2be.
 
 Signed-off-by: Patrick Talbert <ptalbert@redhat.com>
-
+Signed-off-by: Herton R. Krzesinski <herton@redhat.com>
+---
  Makefile         |  4 ++++
  copy-firmware.sh | 47 +++++++++++++++++++++++++++++++----------------
  2 files changed, 35 insertions(+), 16 deletions(-)
 
 diff --git a/Makefile b/Makefile
-index e1c362f..9a48471 100644
+index 83a0ec6..1edf4a6 100644
 --- a/Makefile
 +++ b/Makefile
 @@ -11,3 +11,7 @@ check:
  install:
-	install -d $(DESTDIR)$(FIRMWAREDIR)
+ 	install -d $(DESTDIR)$(FIRMWAREDIR)
  	./copy-firmware.sh $(DESTDIR)$(FIRMWAREDIR)
 +
 +installcompress:
 +	install -d $(DESTDIR)$(FIRMWAREDIR)
 +	./copy-firmware.sh -C $(DESTDIR)$(FIRMWAREDIR)
 diff --git a/copy-firmware.sh b/copy-firmware.sh
-index 9b46b63..0dd2e5c 100755
+index bbacb92..fc419a3 100755
 --- a/copy-firmware.sh
 +++ b/copy-firmware.sh
 @@ -6,6 +6,7 @@
@@ -124,5 +124,5 @@ index 9b46b63..0dd2e5c 100755
  done
  
 -- 
-2.29.2
+2.38.1
 
