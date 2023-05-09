@@ -1,5 +1,5 @@
 %global debug_package %{nil}
-%global firmware_release 133
+%global firmware_release 134
 
 %global _firmwarepath	/usr/lib/firmware
 %define _binaries_in_noarch_packages_terminate_build 0
@@ -14,6 +14,12 @@ BuildArch:	noarch
 
 Source0:	https://www.kernel.org/pub/linux/kernel/firmware/%{name}-%{version}.tar.xz
 Patch1:		0001-Add-support-for-compressing-firmware-in-copy-firmwar.patch
+Patch2:		0002-amdgpu-Add-GC-11.0.4-firmware.patch
+Patch3:		0003-amdgpu-Update-DCN-3.1.4-firmware.patch
+Patch4:		0004-amdgpu-Update-GC-11.0.1-firmware.patch
+Patch5:		0005-amdgpu-Update-PSP-13.0.4-firmware.patch
+Patch6:		0006-amdgpu-Add-PSP-13.0.11-firmware.patch
+Patch7:		0007-amdgpu-Update-SDMA-6.0.1-firmware.patch
 
 BuildRequires:	git-core
 BuildRequires:	make
@@ -441,6 +447,15 @@ sed -e 's/^/%%dir /' linux-firmware.dirs >> linux-firmware.files
 %{_firmwarepath}/netronome/*
 
 %changelog
+* Tue Apr 18 2023 Herton R. Krzesinski <herton@redhat.com> - 20230310-134
+- Update amdgpu firmware for AMD Phoenix (rhbz 2187558):
+  amdgpu: Update SDMA 6.0.1 firmware
+  amdgpu: Add PSP 13.0.11 firmware
+  amdgpu: Update PSP 13.0.4 firmware
+  amdgpu: Update GC 11.0.1 firmware
+  amdgpu: Update DCN 3.1.4 firmware
+  amdgpu: Add GC 11.0.4 firmware
+
 * Mon Mar 13 2023 Herton R. Krzesinski <herton@redhat.com> - 20230310-133
 - Removed notices and check about the liquidio/lio_23xx_vsw.bin file: starting
   with 20230310 release of linux-firmware, it was removed upstream as well.
