@@ -4,7 +4,7 @@
 %define _binaries_in_noarch_packages_terminate_build 0
 
 Name:		linux-firmware
-Version:	20230515
+Version:	20230625
 Release:	151%{?dist}
 Summary:	Firmware files used by the Linux kernel
 License:	GPL+ and GPLv2+ and MIT and Redistributable, no modification permitted
@@ -12,13 +12,17 @@ URL:		http://www.kernel.org/
 BuildArch:	noarch
 
 Source0:	https://www.kernel.org/pub/linux/kernel/firmware/%{name}-%{version}.tar.xz
-Patch1:		0001-Add-support-for-compressing-firmware-in-copy-firmwar.patch
 
 BuildRequires:	make
+
 Requires:	linux-firmware-whence
 Provides:	kernel-firmware = %{version}
 Obsoletes:	kernel-firmware < %{version}
 Conflicts:	microcode_ctl < 2.1-0
+
+Recommends:	amd-gpu-firmware
+Recommends:	intel-gpu-firmware
+Recommends:	nvidia-gpu-firmware
 %if 0%{?fedora} > 38
 Recommends:	atheros-firmware
 Recommends:	brcmfmac-firmware
@@ -29,15 +33,6 @@ Requires:	atheros-firmware
 Requires:	brcmfmac-firmware
 Requires:	mt7xxx-firmware
 Requires:	realtek-firmware
-%endif
-%if 0%{?fedora} > 36
-Recommends:	amd-gpu-firmware
-Recommends:	intel-gpu-firmware
-Recommends:	nvidia-gpu-firmware
-%else
-Requires:	amd-gpu-firmware
-Requires:	intel-gpu-firmware
-Requires:	nvidia-gpu-firmware
 %endif
 
 %description
@@ -246,7 +241,7 @@ mkdir -p %{buildroot}/%{_firmwarepath}
 mkdir -p %{buildroot}/%{_firmwarepath}/updates
 
 %if 0%{?fedora} >= 34 || 0%{?rhel} >= 9
-make DESTDIR=%{buildroot}/ FIRMWAREDIR=%{_firmwarepath} installcompress
+make DESTDIR=%{buildroot}/ FIRMWAREDIR=%{_firmwarepath} install-xz
 %else
 make DESTDIR=%{buildroot}/ FIRMWAREDIR=%{_firmwarepath} install
 %endif
@@ -340,14 +335,11 @@ sed -e 's/^/%%dir /' linux-firmware.dirs >> linux-firmware.files
 # GPU firmwares
 %files -n amd-gpu-firmware
 %license LICENSE.radeon LICENSE.amdgpu
-%dir %{_firmwarepath}/amdgpu
-%dir %{_firmwarepath}/radeon
 %{_firmwarepath}/amdgpu/
 %{_firmwarepath}/radeon/
 
 %files -n intel-gpu-firmware
 %license LICENSE.i915
-%dir %{_firmwarepath}/i915
 %{_firmwarepath}/i915/
 
 %files -n nvidia-gpu-firmware
@@ -363,12 +355,6 @@ sed -e 's/^/%%dir /' linux-firmware.dirs >> linux-firmware.files
 %license LICENSE.QualcommAtheros_ath10k
 %license LICENCE.open-ath9k-htc-firmware
 %license qca/NOTICE.txt
-%dir %{_firmwarepath}/ar3k
-%dir %{_firmwarepath}/ath6k
-%dir %{_firmwarepath}/ath9k_htc
-%dir %{_firmwarepath}/ath10k
-%dir %{_firmwarepath}/ath11k
-%dir %{_firmwarepath}/qca
 %{_firmwarepath}/ar3k/
 %{_firmwarepath}/ath6k/
 %{_firmwarepath}/ath9k_htc/
@@ -379,8 +365,6 @@ sed -e 's/^/%%dir /' linux-firmware.dirs >> linux-firmware.files
 %files -n brcmfmac-firmware
 %license LICENCE.broadcom_bcm43xx
 %license LICENCE.cypress
-%dir %{_firmwarepath}/brcm
-%dir %{_firmwarepath}/cypress
 %{_firmwarepath}/brcm/
 %{_firmwarepath}/cypress/
 
@@ -451,10 +435,6 @@ sed -e 's/^/%%dir /' linux-firmware.dirs >> linux-firmware.files
 
 %files -n realtek-firmware
 %license LICENCE.rtlwifi_firmware.txt
-%dir %{_firmwarepath}/rtl_bt
-%dir %{_firmwarepath}/rtlwifi
-%dir %{_firmwarepath}/rtw88
-%dir %{_firmwarepath}/rtw89
 %{_firmwarepath}/rtl_bt/
 %{_firmwarepath}/rtlwifi/
 %{_firmwarepath}/rtw88/
@@ -495,7 +475,35 @@ sed -e 's/^/%%dir /' linux-firmware.dirs >> linux-firmware.files
 %{_firmwarepath}/v4l-cx2*
 
 %changelog
-* Fri May 26 2023 Herton R. Krzesinski <herton@redhat.com> - 20230515-151
+* Sun Jul 02 2023 Peter Robinson <pbrobinson@fedoraproject.org> - 20230625-151
+- Update to upstream 20230625 release
+- Move to upstreamed compression support
+- Minor spec cleanups
+- wilc1000: update WILC1000 firmware to v16.0
+- ice: update ice DDP wireless_edge package to 1.3.10.0
+- amdgpu: DMCUB updates for DCN 3.1.4 and 3.1.5
+- amdgpu: update DMCUB to v0.0.172.0 for various AMDGPU ASICs
+- qcom: Update the microcode files for Adreno a630 GPUs.
+- qcom: sdm845: rename the modem firmware
+- qcom: sdm845: update remoteproc firmware
+- rtl_bt: Update RTL8852A BT USB firmware to 0xDAC7_480D
+- rtl_bt: Update RTL8852C BT USB firmware to 0x040D_7225
+- update firmware for MT7921/MT7922 WiFi device
+- update firmware for mediatek MT7921/MT7922 bluetooth chip (MT7922)
+- i915: Add HuC v8.5.0 for MTL
+- mediatek: Update mt8195 SCP firmware to support hevc
+- qcom: apq8016: add Dragonboard 410c WiFi and modem firmware
+- cirrus: Add firmware for new Asus ROG Laptops
+- brcm: Add symlinks from Pine64 devices to AW-CM256SM.txt
+- amdgpu: Update GC 11.0.1 and 11.0.4
+- rtw89: 8851b: add firmware v0.29.41.0
+- amdgpu: various firmware updates for amd.5.5 release
+- ice: update ice DDP comms package to 1.3.40.0
+- rtlwifi: Add firmware v6.0 for RTL8192FU
+- rtlwifi: Update firmware for RTL8188EU to v28.0
+- cxgb4: Update firmware to revision 1.27.3.0
+
+* Fri May 26 2023 Herton R. Krzesinski <herton@redhat.com>
 - Join iwl3945-firmware and iwl4965-firmware into iwlegacy-firmware package.
 - Create iwlwifi-dvm-firmware subpackage and fold some subpackages into it.
 - Create iwlwifi-mvm-firmware subpackage and fold some subpackages into it.
