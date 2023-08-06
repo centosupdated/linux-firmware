@@ -4,8 +4,8 @@
 %define _binaries_in_noarch_packages_terminate_build 0
 
 Name:		linux-firmware
-Version:	20230625
-Release:	151%{?dist}
+Version:	20230804
+Release:	152%{?dist}
 Summary:	Firmware files used by the Linux kernel
 License:	GPL+ and GPLv2+ and MIT and Redistributable, no modification permitted
 URL:		http://www.kernel.org/
@@ -468,6 +468,47 @@ sed -e 's/^/%%dir /' linux-firmware.dirs >> linux-firmware.files
 %{_firmwarepath}/v4l-cx2*
 
 %changelog
+* Sun Aug 06 2023 Peter Robinson <pbrobinson@fedoraproject.org> - 20230804-152
+- Update to upstream 20230804 release
+- Split out QCom Arm IP firmware
+- Merge Marvell libertas WiFi firmware
+- Mellanox: Add new mlxsw_spectrum firmware xx.2012.1012
+- Add URL for latest FW binaries for NXP BT chipsets
+- rtw89: 8851b: update firmware to v0.29.41.1
+- qcom: sdm845: add RB3 sensors DSP firmware
+- amdgpu: Update DMCUB for DCN314 & Yellow Carp
+- ice: add LAG-supporting DDP package
+- i915: Update MTL DMC to v2.13
+- i915: Update ADLP DMC to v2.20
+- cirrus: Add CS35L41 firmware for Dell Oasis Models
+- copy-firmware: Fix linking directories when using compression
+- copy-firmware: Fix test: unexpected operator
+- qcom: sc8280xp: LENOVO: remove directory sym link
+- qcom: sc8280xp: LENOVO: Remove execute bits
+- amdgpu: update VCN 4.0.0 firmware
+- amdgpu: add initial SMU 13.0.10 firmware
+- amdgpu: add initial SDMA 6.0.3 firmware
+- amdgpu: add initial PSP 13.0.10 firmware
+- amdgpu: add initial GC 11.0.3 firmware
+- Update AMD fam17h cpu microcode
+- Update AMD cpu microcode
+- amdgpu: update various generation VCN firmware
+- amdgpu: update DMCUB to v0.0.175.0 for various AMDGPU ASICs
+- Updated NXP SR150 UWB firmware
+- wfx: update to firmware 3.16.1
+- mediatek: Update mt8195 SCP firmware to support 10bit mode
+- i915: update DG2 GuC to v70.8.0
+- i915: update to GuC 70.8.0 and HuC 8.5.1 for MTL
+- cirrus: Add CS35L41 firmware for ASUS ROG 2023 Models
+- Partially revert "amdgpu: DMCUB updates for DCN 3.1.4 and 3.1.5"
+- Update firmware for MT7922 WiFi/Bluetooth device
+- Update firmware file for Intel Bluetooth AX200/201/203/210/211
+- Fix qcom ASoC tglp WHENCE entry
+- check_whence: Check link targets are valid
+- iwlwifi: add new FWs from core80-39 release
+- iwlwifi: update cc/Qu/QuZ firmwares for core80-39 release
+- qcom: Add Audio firmware for SC8280XP X13s
+
 * Sun Jul 02 2023 Peter Robinson <pbrobinson@fedoraproject.org> - 20230625-151
 - Update to upstream 20230625 release
 - Move to upstreamed compression support
