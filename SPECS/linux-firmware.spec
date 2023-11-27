@@ -1,5 +1,5 @@
 %global checkout 78c0348
-%global firmware_release 80
+%global firmware_release 81
 
 %define _binary_payload w9.xzdio
 
@@ -51,6 +51,11 @@ Source30:	ibt-20-1-3.sfi
 Source31:	ibt-20-1-4.ddc
 Source32:	ibt-20-1-4.sfi
 Source33:	ibt-hw-37.8.10-fw-22.50.19.14.f.bseq
+# RHEL-9250 and RHEL-8938 (CVE-2023-20569 and CVE-2023-20593)
+Source34:	microcode_amd_fam17h.bin
+Source35:	microcode_amd_fam17h.bin.asc
+Source36:	microcode_amd_fam19h.bin
+Source37:	microcode_amd_fam19h.bin.asc
 
 BuildRoot:	%{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
 BuildArch:	noarch
@@ -297,6 +302,11 @@ cp %{_sourcedir}/ibt-20-1-3.sfi intel/
 cp %{_sourcedir}/ibt-20-1-4.ddc intel/
 cp %{_sourcedir}/ibt-20-1-4.sfi intel/
 cp %{_sourcedir}/ibt-hw-37.8.10-fw-22.50.19.14.f.bseq intel/
+# RHEL-9250 and RHEL-8938 (CVE-2023-20569 and CVE-2023-20593)
+cp %{_sourcedir}/microcode_amd_fam17h.bin amd-ucode/
+cp %{_sourcedir}/microcode_amd_fam17h.bin.asc amd-ucode/
+cp %{_sourcedir}/microcode_amd_fam19h.bin amd-ucode/
+cp %{_sourcedir}/microcode_amd_fam19h.bin.asc amd-ucode/
 
 %build
 
@@ -462,6 +472,10 @@ rm -rf $RPM_BUILD_ROOT
 %doc WHENCE LICENCE.* LICENSE.*
 
 %changelog
+* Thu Oct 26 2023 Rado Vrbovsky <rvrbovsk@redhat.com> - 20200421-80.git78c0348
+- Cross-Process Information Leak (RHEL-8938)
+- Return Address Predictor velunerability leading to information disclosure (RHEL-9250)
+
 * Sat Dec 12 2020 Augusto Caringi <acaringi@redhat.com> - 20200421-80.git78c0348
 - Update Intel Bluetooth firmwares (rhbz 1895787)
 
