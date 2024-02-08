@@ -1,5 +1,5 @@
 %global checkout 78c0348
-%global firmware_release 81
+%global firmware_release 82
 
 %define _binary_payload w9.xzdio
 
@@ -472,6 +472,9 @@ rm -rf $RPM_BUILD_ROOT
 %doc WHENCE LICENCE.* LICENSE.*
 
 %changelog
+* Wed Jan 24 2024 Rado Vrbovsky <rvrbovsk@redhat.com> - 20200421-80.git78c0348
+- AMD: INVD instruction may lead to a loss of SEV-ES guest machine memory integrity problem (RHEL-13985)
+
 * Thu Oct 26 2023 Rado Vrbovsky <rvrbovsk@redhat.com> - 20200421-80.git78c0348
 - Cross-Process Information Leak (RHEL-8938)
 - Return Address Predictor velunerability leading to information disclosure (RHEL-9250)

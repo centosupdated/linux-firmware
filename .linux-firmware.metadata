@@ -17,4 +17,4 @@
 851029db5a5467466ad0c1ddfeb21028747c27f6 SOURCES/ibt-hw-37.8.10-fw-22.50.19.14.f.bseq
 0fe79d9a46eb538e59c36036ba81355473ca60a2 SOURCES/linux-firmware-20200421.tar.gz
 219ff6cb94628467afb895dcce586e462ad7a879 SOURCES/microcode_amd_fam17h.bin
-045a761b6f06f9a99942ebd49a3a043a08365345 SOURCES/microcode_amd_fam19h.bin
+cd2ecc6b56ba93484dc0888173e81e17ac36bd96 SOURCES/microcode_amd_fam19h.bin
