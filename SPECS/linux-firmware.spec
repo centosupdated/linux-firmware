@@ -1,5 +1,5 @@
 %global checkout 78c0348
-%global firmware_release 82
+%global firmware_release 83
 
 %define _binary_payload w9.xzdio
 
@@ -56,6 +56,8 @@ Source34:	microcode_amd_fam17h.bin
 Source35:	microcode_amd_fam17h.bin.asc
 Source36:	microcode_amd_fam19h.bin
 Source37:	microcode_amd_fam19h.bin.asc
+
+Source100:	iwl-20240423.tar.gz
 
 BuildRoot:	%{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
 BuildArch:	noarch
@@ -315,6 +317,7 @@ rm -rf $RPM_BUILD_ROOT
 mkdir -p $RPM_BUILD_ROOT%{fwdir}
 mkdir -p $RPM_BUILD_ROOT%{fwdir}/updates
 make DESTDIR=$RPM_BUILD_ROOT/ FIRMWAREDIR=%{fwdir} install
+tar --strip-components=1 -xf %{_sourcedir}/iwl-20240423.tar.gz -C $RPM_BUILD_ROOT/%{fwdir}
 
 pushd $RPM_BUILD_ROOT/%{fwdir}
 
@@ -464,6 +467,14 @@ rm -rf $RPM_BUILD_ROOT
 # Following up Fedora on where they have included iwlwifi-cc-a0* and iwlwifi-Qu* blobs
 %{fwdir}/iwlwifi-cc-a0-*.ucode
 %{fwdir}/iwlwifi-Qu*.ucode
+%{fwdir}/iwlwifi-ty-a0-gf-a0-*.ucode
+%{fwdir}/iwlwifi-ty-a0-gf-a0*.pnvm
+%{fwdir}/iwlwifi-so-a0-*.ucode
+%{fwdir}/iwlwifi-so-a0-*.pnvm
+%{fwdir}/iwlwifi-gl-*.ucode
+%{fwdir}/iwlwifi-gl-*.pnvm
+%{fwdir}/iwlwifi-ma-*.ucode
+%{fwdir}/iwlwifi-ma-*.pnvm
 
 %files -f linux-firmware.files
 %defattr(-,root,root,-)
@@ -472,10 +483,14 @@ rm -rf $RPM_BUILD_ROOT
 %doc WHENCE LICENCE.* LICENSE.*
 
 %changelog
-* Wed Jan 24 2024 Rado Vrbovsky <rvrbovsk@redhat.com> - 20200421-80.git78c0348
+* Thu May 30 2024 Denys Vlasenko <dvlasenk@redhat.com> - 20200421-83.git78c0348
+- hw: intel: Fix protection mechanism failure for some Intel(R) PROSet/Wireless WiFi
+Resolves: RHEL-4010, RHEL-4013, RHEL-4016, RHEL-4018, RHEL-4021
+
+* Wed Jan 24 2024 Rado Vrbovsky <rvrbovsk@redhat.com> - 20200421-82.git78c0348
 - AMD: INVD instruction may lead to a loss of SEV-ES guest machine memory integrity problem (RHEL-13985)
 
-* Thu Oct 26 2023 Rado Vrbovsky <rvrbovsk@redhat.com> - 20200421-80.git78c0348
+* Thu Oct 26 2023 Rado Vrbovsky <rvrbovsk@redhat.com> - 20200421-81.git78c0348
 - Cross-Process Information Leak (RHEL-8938)
 - Return Address Predictor velunerability leading to information disclosure (RHEL-9250)
 
